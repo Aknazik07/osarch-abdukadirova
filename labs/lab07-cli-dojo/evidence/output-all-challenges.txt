@@ -1,1 +1,175 @@
+=== Challenge 01 (ch01.png, 18:14 / 7:12 PM) ===
+Command: where ping
+Output:
+C:\Windows\System32\PING.EXE
 
+=== Challenge 02 (ch02.png, 18:15 / 7:15 PM) ===
+Command: ipconfig /all | findstr /i "IPv4 Default Gateway DNS"
+Output:
+   Primary Dns Suffix . . . . . . . :
+   Connection-specific DNS Suffix  . : localdomain
+   IPv4 Address. . . . . . . . . . . : 192.168.100.129(Preferred)
+   Default Gateway . . . . . . . . . : 192.168.100.2
+   DNS Servers . . . . . . . . . . . : 192.168.100.2
+
+=== Challenge 03 (ch03.png, 18:17 / 7:17 PM) ===
+Command: tasklist > C:\dojo\procs.txt & find /c /v "" C:\dojo\procs.txt
+Output:
+
+---------- C:\DOJO\PROCS.TXT: 150
+
+=== Challenge 04 (ch04.png, 18:20 / 7:20 PM) ===
+Command: start notepad & tasklist /fi "imagename eq notepad.exe"
+Output:
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+Notepad.exe                   6544 Console                    2     18,764 K
+Notepad.exe                   8916 Console                    2     17,800 K
+
+=== Challenge 05 (ch05.png, 18:29 / 7:29 PM) ===
+Command: taskkill /pid 5052 /f
+Output:
+SUCCESS: The process with PID 5052 has been terminated.
+
+=== Challenge 06 (ch06.png, 18:30 / 7:30 PM) ===
+Command: findstr "ERROR" C:\dojo\logs\app.log
+Output:
+ERROR disk quota exceeded for user1
+ERROR disk quota exceeded for user2
+ERROR disk quota exceeded for user3
+ERROR disk quota exceeded for user4
+ERROR disk quota exceeded for user5
+ERROR disk quota exceeded for user6
+ERROR disk quota exceeded for user7
+
+=== Challenge 07 (ch07.png, 18:32 / 7:32 PM) ===
+Command: findstr /i /c:"ERROR" C:\dojo\logs\app.log | find /c /v ""
+Output:
+7
+
+=== Challenge 08 (ch08.png, 18:33 / 7:33 PM) ===
+Command: sort C:\dojo\scores.txt
+Output:
+61 bekzat
+72 zarina
+79 timur
+88 dana
+95 aidos
+
+=== Challenge 09 (ch09.png, 18:34 / 7:34 PM) ===
+Command: sort /r C:\dojo\scores.txt
+Output:
+95 aidos
+88 dana
+79 timur
+72 zarina
+61 bekzat
+
+=== Challenge 10 (ch10.jpg, 18:31 / 7:31 PM) ===
+Command: findstr /i /c:"ERROR" C:\dojo\logs\app.log | find /c /v ""
+Output:
+7
+
+=== Challenge 11 (ch11.jpg, 18:33 / 7:33 PM) ===
+Command: sort C:\dojo\scores.txt
+Output:
+61 bekzat
+72 zarina
+79 timur
+88 dana
+95 aidos
+
+=== Challenge 12 (ch12.jpg, 18:34 / 7:34 PM) ===
+Command: sort /r C:\dojo\scores.txt
+Output:
+95 aidos
+88 dana
+79 timur
+72 zarina
+61 bekzat
+
+=== Challenge 13 (ch13.png, 18:39 / 7:39 PM) ===
+Command: findstr /c:"disk" C:\dojo\logs\app.log | findstr /v /c:"user3"
+Output:
+ERROR disk quota exceeded for user1
+ERROR disk quota exceeded for user2
+ERROR disk quota exceeded for user4
+ERROR disk quota exceeded for user5
+ERROR disk quota exceeded for user6
+ERROR disk quota exceeded for user7
+
+=== Challenge 14 (ch14.png, 18:41 / 7:41 PM) ===
+Command: findstr "ERROR" C:\dojo\logs\app.log > C:\dojo\logs\errors_only.txt & type C:\dojo\logs\errors_only.txt
+Output:
+ERROR disk quota exceeded for user1
+ERROR disk quota exceeded for user2
+ERROR disk quota exceeded for user3
+ERROR disk quota exceeded for user4
+ERROR disk quota exceeded for user5
+ERROR disk quota exceeded for user6
+ERROR disk quota exceeded for user7
+
+=== Challenge 15 (ch15.png, 18:42 / 7:42 PM) ===
+Command: findstr /i "quota timeout" C:\dojo\logs\app.log
+Output:
+ERROR disk quota exceeded for user1
+ERROR disk quota exceeded for user2
+ERROR disk quota exceeded for user3
+ERROR disk quota exceeded for user4
+ERROR disk quota exceeded for user5
+ERROR disk quota exceeded for user6
+ERROR disk quota exceeded for user7
+
+=== Step ch-16.png (18:44 / 7:44 PM) ===
+Command: (scrolled output view, command above top edge)
+Output:
+INFO user11 login ok
+...
+INFO user30 login ok
+WARN slow response for user1
+WARN slow response for user2
+WARN slow response for user3
+WARN slow response for user4
+
+=== Step ch17.png (18:47 / 7:47 PM) ===
+Command: findstr /v /i "ERROR" C:\dojo\logs\app.log | find /c /v ""
+Output:
+34
+
+=== Step ch18.png (18:48 / 7:48 PM) ===
+Command: dir /s /b C:\dojo\*.txt
+Output:
+C:\dojo\notes.txt
+C:\dojo\procs.txt
+C:\dojo\scores.txt
+C:\dojo\logs\errors_only.txt
+
+=== Step ch19.png (18:49 / 7:49 PM) ===
+Command: findstr /c:"INFO" C:\dojo\logs\app.log | findstr /v /c:"user1"
+Output:
+INFO user2 login ok
+INFO user3 login ok
+INFO user4 login ok
+INFO user5 login ok
+INFO user6 login ok
+INFO user7 login ok
+INFO user8 login ok
+INFO user9 login ok
+INFO user20 login ok
+INFO user21 login ok
+INFO user22 login ok
+INFO user23 login ok
+INFO user24 login ok
+INFO user25 login ok
+INFO user26 login ok
+INFO user27 login ok
+INFO user28 login ok
+INFO user29 login ok
+INFO user30 login ok
+
+=== Step ch20.png (18:54 / 7:54 PM) ===
+Command: findstr /c:"INFO" C:\dojo\logs\app.log | findstr /v /c:"user1" | find /c /v ""
+Output:
+19
+```
