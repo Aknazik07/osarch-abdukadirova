@@ -1,175 +1,360 @@
-=== Challenge 01 (ch01.png, 18:14 / 7:12 PM) ===
-Command: where ping
-Output:
+===== #01 ===== 
+C:\Users\aknaz>cd 
+C:\Users\aknaz
+===== #02 ===== 
+C:\Users\aknaz>hostname & whoami 
+win11
+win11\aknaz
+===== #03 ===== 
+C:\Users\aknaz>mkdir C:\dojo\logs\old C:\dojo\backup 
+A subdirectory or file C:\dojo\logs\old already exists.
+Error occurred while processing: C:\dojo\logs\old.
+A subdirectory or file C:\dojo\backup already exists.
+Error occurred while processing: C:\dojo\backup.
+The system cannot find the file specified.
+===== #05 ===== 
+C:\Users\aknaz>where ping 
 C:\Windows\System32\PING.EXE
-
-=== Challenge 02 (ch02.png, 18:15 / 7:15 PM) ===
-Command: ipconfig /all | findstr /i "IPv4 Default Gateway DNS"
-Output:
-   Primary Dns Suffix . . . . . . . :
+=====#06 ===== 
+C:\Users\aknaz>ipconfig /all | findstr /i "IPv4 Default Gateway DNS" 
+   Primary Dns Suffix  . . . . . . . : 
    Connection-specific DNS Suffix  . : localdomain
-   IPv4 Address. . . . . . . . . . . : 192.168.100.129(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.100.129(Preferred) 
    Default Gateway . . . . . . . . . : 192.168.100.2
    DNS Servers . . . . . . . . . . . : 192.168.100.2
+===== #09 ===== 
+C:\Users\aknaz>findstr "ERROR" C:\dojo\logs\app.log 
+ERROR disk quota exceeded for user1 
+ERROR disk quota exceeded for user2 
+ERROR disk quota exceeded for user3 
+ERROR disk quota exceeded for user4 
+ERROR disk quota exceeded for user5 
+ERROR disk quota exceeded for user6 
+ERROR disk quota exceeded for user7 
+===== #10 ===== 
+C:/Users\aknaz>findstr /v /c:"INFO" C:\dojo\logs\app.log | find /c /v "" 
+11
+===== #11 ===== 
+C:\Users\aknaz>copy C:\dojo\logs\app.log C:\dojo\backup\ & dir /-c C:\dojo\logs\app.log C:\dojo\backup\app.log 
+        1 file(s) copied.
+ Volume in drive C has no label.
+ Volume Serial Number is 5A0C-2C5B
 
-=== Challenge 03 (ch03.png, 18:17 / 7:17 PM) ===
-Command: tasklist > C:\dojo\procs.txt & find /c /v "" C:\dojo\procs.txt
-Output:
+ Directory of C:\dojo\logs
 
----------- C:\DOJO\PROCS.TXT: 150
+11/28/2026  07:02 PM              1071 app.log
+               1 File(s)           1071 bytes
 
-=== Challenge 04 (ch04.png, 18:20 / 7:20 PM) ===
-Command: start notepad & tasklist /fi "imagename eq notepad.exe"
-Output:
+ Directory of C:\dojo\backup
+
+11/28/2026  07:02 PM              1071 app.log
+               1 File(s)           1071 bytes
+               0 Dir(s)     36039901184 bytes free
+===== #12 ===== 
+C:\Users\aknaz>dir C:\nothing-here 2>C:\dojo\errors.txt & type C:\dojo\errors.txt 
+ Volume in drive C has no label.
+ Volume Serial Number is 5A0C-2C5B
+
+ Directory of C:\
+
+File Not Found
+===== #07 =====  
+
+---------- C:\DOJO\PROCS.TXT: 168
+===== #13 =====  
+gateway OK 
+===== #14 ===== 
+C:\Users\aknaz>findstr /i /n "user1" C:\dojo\logs\app.log 
+1:INFO user1 login ok 
+10:INFO user10 login ok 
+11:INFO user11 login ok 
+12:INFO user12 login ok 
+13:INFO user13 login ok 
+14:INFO user14 login ok 
+15:INFO user15 login ok 
+16:INFO user16 login ok 
+17:INFO user17 login ok 
+18:INFO user18 login ok 
+19:INFO user19 login ok 
+31:ERROR disk quota exceeded for user1 
+38:WARN slow response for user1 
+===== #15 ===== 
+C:\Users\aknaz>sort /r C:\dojo\scores.txt 
+95 aidos
+88 dana
+79 timur
+72 zarina
+61 bekzat
+===== #16 ===== 
+C:\Users\aknaz>powershell -NoProfile -Command "Get-Process | Where-Object { $_.WorkingSet64 -gt 50MB } | Select-Object Name, Id, @{N='MB';E={[math]::Round($_.WorkingSet64/1MB,1)}} | Format-Table -AutoSize" 
+
+Name                       Id    MB
+----                       --    --
+dwm                      2920  91.8
+explorer                 6748 197.8
+Memory Compression       2180 195.5
+msedge                   1908 231.6
+msedge                   3020  53.7
+msedge                   7976 240.4
+msedge                  10132 441.9
+msedge                  10252  80.9
+MsMpEng                  9972   340
+OneDrive                 9244  53.8
+powershell               5100  79.6
+ShellExperienceHost       292  60.8
+SnippingTool             8384  78.7
+StartMenuExperienceHost  3312  51.8
+WindowsTerminal          8980  87.1
+
+
+===== #19 ===== 
+C:\Users\aknaz>powershell -NoProfile -Command "Get-ChildItem -Path C:\dojo -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize" 
+
+FullName                     Length
+--------                     ------
+C:\dojo\errors.txt               16
+C:\dojo\notes.txt                25
+C:\dojo\procs.txt             13028
+C:\dojo\scores.txt               51
+C:\dojo\backup\app.log         1071
+C:\dojo\logs\app.log           1071
+C:\dojo\logs\errors_only.txt    266
+
+
+===== #20 ===== 
+C:\Users\aknaz>robocopy C:\dojo\logs C:\dojo\backup\logs /MIR /LOG:C:\dojo\robocopy.log ... 
+
+ Log File :
+C:\dojo\robocopy.log
+Exit1: %0% 
+
+ Log File : C:\dojo\robocopy.log
+Exit2: %0% 
+
+ Log File : C:\dojo\robocopy.log
+Exit3: %0% 
+
+ Log File : C:\dojo\robocopy.log
+Exit4: %0%
+===== #17 =====  
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       432
+  TCP    [::]:135               [::]:0                 LISTENING       432
 
 Image Name                     PID Session Name        Session#    Mem Usage
 ========================= ======== ================ =========== ============
-Notepad.exe                   6544 Console                    2     18,764 K
-Notepad.exe                   8916 Console                    2     17,800 K
+svchost.exe                    924 Services                   0     37,648 K
+svchost.exe                    432 Services                   0     18,048 K
+svchost.exe                    540 Services                   0     12,380 K
+svchost.exe                   1204 Services                   0     25,808 K
+svchost.exe                   1244 Services                   0     12,940 K
+svchost.exe                   1296 Services                   0     15,668 K
+svchost.exe                   1384 Services                   0      8,744 K
+svchost.exe                   1396 Services                   0     16,768 K
+svchost.exe                   1440 Services                   0     13,812 K
+svchost.exe                   1448 Services                   0      8,520 K
+svchost.exe                   1492 Services                   0      9,620 K
+svchost.exe                   1520 Services                   0     19,932 K
+svchost.exe                   1592 Services                   0     15,964 K
+svchost.exe                   1600 Services                   0     12,484 K
+svchost.exe                   1764 Services                   0      9,400 K
+svchost.exe                   1940 Services                   0     12,036 K
+svchost.exe                   1948 Services                   0     18,088 K
+svchost.exe                   1980 Services                   0     11,856 K
+svchost.exe                   1544 Services                   0     19,092 K
+svchost.exe                   1784 Services                   0      8,224 K
+svchost.exe                   1860 Services                   0     10,588 K
+svchost.exe                   2216 Services                   0     11,664 K
+svchost.exe                   2292 Services                   0     10,904 K
+svchost.exe                   2312 Services                   0     10,492 K
+svchost.exe                   2416 Services                   0     11,624 K
+svchost.exe                   2440 Services                   0     13,004 K
+svchost.exe                   2540 Services                   0     10,628 K
+svchost.exe                   2616 Services                   0     17,436 K
+svchost.exe                   2636 Services                   0     18,464 K
+svchost.exe                   2704 Services                   0     12,904 K
+svchost.exe                   2712 Services                   0     12,776 K
+svchost.exe                   2796 Services                   0     16,572 K
+svchost.exe                   3004 Services                   0     21,580 K
+svchost.exe                   2652 Services                   0     19,500 K
+svchost.exe                   3052 Services                   0     10,524 K
+svchost.exe                   3404 Services                   0     27,196 K
+svchost.exe                   3420 Services                   0     14,680 K
+svchost.exe                   3416 Services                   0     39,388 K
+svchost.exe                   3460 Services                   0     12,080 K
+svchost.exe                   3496 Services                   0      7,660 K
+svchost.exe                   3520 Services                   0     17,708 K
+svchost.exe                   3540 Services                   0     20,864 K
+svchost.exe                   3868 Services                   0     20,652 K
+svchost.exe                   4068 Services                   0     10,248 K
+svchost.exe                   3648 Services                   0     10,680 K
+svchost.exe                   4108 Services                   0     11,964 K
+svchost.exe                   4128 Services
+0     10,976 K
+svchost.exe                   5272 Services                   0     19,104 K
+svchost.exe                   5508 Services                   0     27,268 K
+svchost.exe                   5580 Services                   0     14,448 K
+svchost.exe                    724 Services                   0     22,208 K
+svchost.exe                   4768 Services                   0     15,080 K
+svchost.exe                   6868 Services                   0     44,880 K
+svchost.exe                   6456 Services                   0      9,088 K
+svchost.exe                   4640 Services                   0     29,992 K
+svchost.exe                   8720 Services                   0     28,176 K
+svchost.exe                   5004 Services                   0     11,736 K
+svchost.exe                   3236 Services                   0     17,556 K
+svchost.exe                   5124 Services                   0     13,048 K
+svchost.exe                   3912 Services                   0     14,756 K
+svchost.exe                   5300 Services                   0     10,760 K
+svchost.exe                   5460 Services                   0     30,340 K
+svchost.exe                   6532 Services                   0      9,408 K
+svchost.exe                   7572 Console                    2     28,496 K
+svchost.exe                   7320 Console                    2     12,632 K
+svchost.exe                   5244 Console                    2     28,404 K
+svchost.exe                   7988 Console                    2     20,360 K
+svchost.exe                   6744 Console                    2     17,416 K
+svchost.exe                   7780 Services                   0      9,620 K
+svchost.exe                   5288 Services                   0      8,208 K
+svchost.exe                   5940 Services                   0     16,740 K
+svchost.exe                   4984 Services                   0     10,184 K
+svchost.exe                   4140 Services                   0     16,276 K
+svchost.exe                    756 Console                    2     30,976 K
+svchost.exe                   5052 Services                   0     11,240 K
+svchost.exe                   8092 Services                   0     14,160 K
+svchost.exe                   7164 Services                   0      9,112 K
+svchost.exe                  11236 Services                   0     10,004 K
+svchost.exe                   3356 Services                   0     11,376 K
+svchost.exe                  14272 Services                   0     16,160 K
+svchost.exe                   2012 Services                   0      7,712 K
+===== #18 =====  
+127.0.0.1 dojo.test 
+Ping request could not find host dojo.test. Please check the name and try again.
+Ping request could not find host dojo.test. Please check the name and try again.
+===== #20 =====  
+Exit after adding file: 1  
+Exit after deleting file: 2  
+Exit with no changes: 0  
 
-=== Challenge 05 (ch05.png, 18:29 / 7:29 PM) ===
-Command: taskkill /pid 5052 /f
-Output:
-SUCCESS: The process with PID 5052 has been terminated.
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
 
-=== Challenge 06 (ch06.png, 18:30 / 7:30 PM) ===
-Command: findstr "ERROR" C:\dojo\logs\app.log
-Output:
-ERROR disk quota exceeded for user1
-ERROR disk quota exceeded for user2
-ERROR disk quota exceeded for user3
-ERROR disk quota exceeded for user4
-ERROR disk quota exceeded for user5
-ERROR disk quota exceeded for user6
-ERROR disk quota exceeded for user7
+  Started : Sunday, November 29, 2026 1:05:06 AM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
 
-=== Challenge 07 (ch07.png, 18:32 / 7:32 PM) ===
-Command: findstr /i /c:"ERROR" C:\dojo\logs\app.log | find /c /v ""
-Output:
-7
+    Files : *.*
+     
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
 
-=== Challenge 08 (ch08.png, 18:33 / 7:33 PM) ===
-Command: sort C:\dojo\scores.txt
-Output:
-61 bekzat
-72 zarina
-79 timur
-88 dana
-95 aidos
+------------------------------------------------------------------------------
 
-=== Challenge 09 (ch09.png, 18:34 / 7:34 PM) ===
-Command: sort /r C:\dojo\scores.txt
-Output:
-95 aidos
-88 dana
-79 timur
-72 zarina
-61 bekzat
+                    2 C:\dojo\logs\
+                    0 C:\dojo\logs\old\
 
-=== Challenge 10 (ch10.jpg, 18:31 / 7:31 PM) ===
-Command: findstr /i /c:"ERROR" C:\dojo\logs\app.log | find /c /v ""
-Output:
-7
+------------------------------------------------------------------------------
 
-=== Challenge 11 (ch11.jpg, 18:33 / 7:33 PM) ===
-Command: sort C:\dojo\scores.txt
-Output:
-61 bekzat
-72 zarina
-79 timur
-88 dana
-95 aidos
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         2         0         2         0         0         0
+   Bytes :     1.3 k         0     1.3 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Sunday, November 29, 2026 1:05:06
+AM
 
-=== Challenge 12 (ch12.jpg, 18:34 / 7:34 PM) ===
-Command: sort /r C:\dojo\scores.txt
-Output:
-95 aidos
-88 dana
-79 timur
-72 zarina
-61 bekzat
 
-=== Challenge 13 (ch13.png, 18:39 / 7:39 PM) ===
-Command: findstr /c:"disk" C:\dojo\logs\app.log | findstr /v /c:"user3"
-Output:
-ERROR disk quota exceeded for user1
-ERROR disk quota exceeded for user2
-ERROR disk quota exceeded for user4
-ERROR disk quota exceeded for user5
-ERROR disk quota exceeded for user6
-ERROR disk quota exceeded for user7
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
 
-=== Challenge 14 (ch14.png, 18:41 / 7:41 PM) ===
-Command: findstr "ERROR" C:\dojo\logs\app.log > C:\dojo\logs\errors_only.txt & type C:\dojo\logs\errors_only.txt
-Output:
-ERROR disk quota exceeded for user1
-ERROR disk quota exceeded for user2
-ERROR disk quota exceeded for user3
-ERROR disk quota exceeded for user4
-ERROR disk quota exceeded for user5
-ERROR disk quota exceeded for user6
-ERROR disk quota exceeded for user7
+  Started : Sunday, November 29, 2026 1:06:30 AM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
 
-=== Challenge 15 (ch15.png, 18:42 / 7:42 PM) ===
-Command: findstr /i "quota timeout" C:\dojo\logs\app.log
-Output:
-ERROR disk quota exceeded for user1
-ERROR disk quota exceeded for user2
-ERROR disk quota exceeded for user3
-ERROR disk quota exceeded for user4
-ERROR disk quota exceeded for user5
-ERROR disk quota exceeded for user6
-ERROR disk quota exceeded for user7
+    Files : *.*
+     
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
 
-=== Step ch-16.png (18:44 / 7:44 PM) ===
-Command: (scrolled output view, command above top edge)
-Output:
-INFO user11 login ok
-...
-INFO user30 login ok
-WARN slow response for user1
-WARN slow response for user2
-WARN slow response for user3
-WARN slow response for user4
+------------------------------------------------------------------------------
 
-=== Step ch17.png (18:47 / 7:47 PM) ===
-Command: findstr /v /i "ERROR" C:\dojo\logs\app.log | find /c /v ""
-Output:
-34
+                    3 C:\dojo\logs\
+     New File           9 extra.txt
+100%  
+                    0 C:\dojo\logs\old\
 
-=== Step ch18.png (18:48 / 7:48 PM) ===
-Command: dir /s /b C:\dojo\*.txt
-Output:
-C:\dojo\notes.txt
-C:\dojo\procs.txt
-C:\dojo\scores.txt
-C:\dojo\logs\errors_only.txt
+------------------------------------------------------------------------------
 
-=== Step ch19.png (18:49 / 7:49 PM) ===
-Command: findstr /c:"INFO" C:\dojo\logs\app.log | findstr /v /c:"user1"
-Output:
-INFO user2 login ok
-INFO user3 login ok
-INFO user4 login ok
-INFO user5 login ok
-INFO user6 login ok
-INFO user7 login ok
-INFO user8 login ok
-INFO user9 login ok
-INFO user20 login ok
-INFO user21 login ok
-INFO user22 login ok
-INFO user23 login ok
-INFO user24 login ok
-INFO user25 login ok
-INFO user26 login ok
-INFO user27 login ok
-INFO user28 login ok
-INFO user29 login ok
-INFO user30 login ok
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         3         1         2         0         0         0
+   Bytes :     1.3 k         9     1.3 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
-=== Step ch20.png (18:54 / 7:54 PM) ===
-Command: findstr /c:"INFO" C:\dojo\logs\app.log | findstr /v /c:"user1" | find /c /v ""
-Output:
-19
 
+   Speed :                 500 Bytes/sec.
+   Speed :               0.029 MegaBytes/min.
+   Ended : Sunday, November 29, 2026 1:06:31 AM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, November 29, 2026 1:07:49 AM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+     
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+                    2 C:\dojo\logs\
+   *EXTRA File          9 extra.txt
+                    0 C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         2         0         2         0         0         1
+   Bytes :     1.3 k         0     1.3 k         0         0         9
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Sunday, November 29, 2026 1:07:49 AM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, November 29, 2026 1:08:20 AM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+     
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+                    2 C:\dojo\logs\
+                    0 C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         2         0         2         0         0         0
+   Bytes :     1.3 k         0     1.3 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Sunday, November 29, 2026 1:08:20 AM
+
+===== #18 =====  
+
+Pinging dojo.test [127.0.0.1] with 32 bytes of data:
+Reply from 127.0.0.1: bytes=32 time<1ms TTL=128
+
+Ping statistics for 127.0.0.1:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+Ping request could not find host dojo.test. Please check the name and try again
