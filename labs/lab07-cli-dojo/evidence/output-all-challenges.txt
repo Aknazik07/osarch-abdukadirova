@@ -172,4 +172,4 @@ INFO user30 login ok
 Command: findstr /c:"INFO" C:\dojo\logs\app.log | findstr /v /c:"user1" | find /c /v ""
 Output:
 19
-```
+
