@@ -44,19 +44,6 @@ Aknazik:
 ## Root cause (one line)
 
 The default route (routes: - to: default via: 192.168.220.2) was commented out in /etc/netplan/00-installer-config.yaml, so the machine had an address but no gateway.
-
-## Evidence
-
-Screenshots are in evidence/:
-
-- linux-00-baseline.png: working state before the fault
-- linux-01-02-ping-broken.png: both pings failing
-- linux-03-ip-addr.png: ip addr
-- linux-04-ip-route.png: ip route without default
-- linux-08-dead-end-and-temp-fix.png: netplan apply dead end, manual route, pings working
-- linux-09-netplan-cause-and-fix.png: config before and after editing
-- linux-10-netplan-fixed-and-applied.png: route removed, config applied, proto static, pings
-- linux-12-after-reboot.png: route and pings after reboot
 - ## Evidence
 
 Screenshots are in evidence/, in the order the commands were run:
