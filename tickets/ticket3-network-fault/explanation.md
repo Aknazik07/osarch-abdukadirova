@@ -1,1 +1,1 @@
-
+Each new computer had its own address on the office network, but the Linux machine was missing the default route that sends traffic out beyond the local network. On the Windows machine, the network connection worked, but it was pointed to a non-existent DNS server address so it could not translate names into network addresses. We restored the missing route permanently, switched Windows back to automatic DNS, and confirmed both fixes survive a restart so access to the shared folder and your reporting can work normally.
