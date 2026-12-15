@@ -1,79 +1,77 @@
 # Lab 9 — The help-system scavenger hunt
 
-## Environment
-- Shell: PowerShell 7.7.1 (pwsh)
-- Help updated locally via Update-Help -UICulture en-US -ErrorAction SilentlyContinue
+Pair: Driver first half: Machine; second half: Aknazik
 
-## Part 1 — PowerShell Help Scavenger Hunt
+## What I did
+I completed all 15 questions using PowerShell's built-in help system, then explored equivalent commands for Q1, Q7, and Q13 in CMD.
 
 ### Q1
-Answer: Stop-Service with the -Force parameter (forces the cmdlet to stop a service even if it has dependent services).
-Path: Get-Command *service* → Get-Help Stop-Service -Examples → Get-Help Stop-Service -Parameter Force
+Answer: Stop-Service cmdlet with the -Force parameter.
+Path: Get-Command *service* → Get-Command *Service* -Parameter *force* → Get-Help Stop-Service -Parameter * → Stop-Service -Name "Spooler" -Force -WhatIf
 
 ### Q2
 Answer: Get-Command -Noun Process
-Path: Get-Command -Noun Process
+Path: Get-Help Get-Command -Parameter * → Get-Command -Noun Process
 
 ### Q3
-Answer: -Recurse (gets items in the specified locations and all child items) and -Depth (controls the number of subdirectory levels included in recursion).
-Path: Get-Help Get-ChildItem -Examples → Get-Help Get-ChildItem -Parameter Recurse,Depth
+Answer: -Recurse traverses subdirectories, while -Depth restricts how many folder levels are searched.
+Path: Get-Help Get-ChildItem -Parameter * → Get-ChildItem -Recurse -Depth 1
 
 ### Q4
-Answer: Get-ChildItem -Hidden or Get-ChildItem -Attributes Hidden (by default Get-ChildItem omits hidden items; -Hidden or -Attributes Hidden returns only hidden items).
-Path: Get-Help Get-ChildItem -Parameter Attributes → Get-Help Get-ChildItem -Parameter Hidden
+Answer: Get-ChildItem -Attributes Hidden
+Path: Get-Help Get-ChildItem -Parameter * → Get-ChildItem -Attributes Hidden
 
 ### Q5
-Answer: ? → Where-Object, % → ForEach-Object, sort → Sort-Object.
-Path: Get-Alias ?,%,sort
+Answer: Where-Object, ForEach-Object, and Sort-Object.
+Path: Get-Alias ? → Get-Alias % → Get-Alias sort → Get-Process | ? { $_.CPU -gt 10 }
+
 ### Q6
-Answer: Get-Content with the -Tail parameter (or its alias -Last), e.g. Get-Content <file> -Tail 10 (specifies the number of lines from the end of a file).
-Path: Get-Help Get-Content -Parameter Tail
+Answer: Get-Content cmdlet using the -Tail parameter.
+Path: Get-Command *content* → Get-Help Get-Content -Parameter * → Get-Content C:\Windows\System32\drivers\etc\hosts -Tail 2
 
 ### Q7
-Answer: about_Comparison_Operators, and -ceq for case-sensitive equality.
-Path: Get-Help about_*comparison*
+Answer: about_Comparison_Operators, using -ceq.
+Path: Get-Help about_* → Get-Help about_Comparison_Operators → 'a' -ceq 'A'
+
 ### Q8
-Answer: Memory usage properties on process objects include WorkingSet (alias WS, also WorkingSet64 / PM depending on view), found via Get-Process | Get-Member -MemberType Property.
-Path: Get-Process | Get-Member -MemberType Property
+Answer: WorkingSet property.
+Path: Get-Process | Get-Member → Get-Process | Select-Object Name, WorkingSet -First 5
 
 ### Q9
-Answer: Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name,CPU
-Path: Get-Help Sort-Object -Parameter Property,Descending → Get-Help Select-Object -Parameter First,Property → Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name,CPU
+Answer: Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 -Property Name, CPU
+Path: Get-Help Sort-Object -Examples → Get-Help Select-Object -Examples → Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 -Property Name, CPU
 
 ### Q10
-Answer: Test-NetConnection with the -Port parameter (tests TCP connectivity to a specified port on a remote host).
-Path: Get-Command *connection* → Get-Help Test-NetConnection -Parameter Port
+Answer: Test-NetConnection cmdlet with the -Port parameter.
+Path: Get-Command *port* → Get-Command *Connection* → Get-Help Test-NetConnection -Parameter * → Test-NetConnection -ComputerName localhost -Port 80
+
 ### Q11
-Answer: Remove-Module removes modules from the current session (e.g., Remove-Module -Name "<ModuleName>" or Get-Module | Remove-Module).
-Path: Get-Command *module* → Get-Help Remove-Module -Examples
+Answer: Import-Csv cmdlet with the -Delimiter parameter.
+Path: Get-Command *csv* → Get-Help Import-Csv -Examples → Get-Help Import-Csv -Parameter Delimiter
 
 ### Q12
-Answer: about_Environment_Variables (and about_Environment_Provider); environment variables are accessed and managed via $env:<Name> or the Env: drive (e.g., $Env:windir, Get-ChildItem Env:).
-Path: Get-Help about_*environment* → Get-Help about_Environment_Variables
+Answer: Current execution policies on my system from Get-ExecutionPolicy -List: MachinePolicy=Undefined, UserPolicy=Undefined, Process=Undefined, CurrentUser=Undefined, LocalMachine=RemoteSigned. Policy scopes are explained in about_Scopes.
+Path: Get-ExecutionPolicy -List → Get-Help about_* → Get-Help about_Scopes
+
 ### Q13
-Answer: Where-Object with a property comparison (e.g., Get-ChildItem | Where-Object Length -gt 1000).
-Path: Get-Help Where-Object -Parameter Property → Get-ChildItem | Where-Object Length -gt 1000
+Answer: Get-WinEvent cmdlet using the -MaxEvents parameter.
+Path: Get-Command *event* → Get-Help Get-EventLog -Parameter * (unavailable in PowerShell 7) → Get-Help Get-WinEvent -Parameter * → Get-WinEvent -LogName System -MaxEvents 20
 
 ### Q14
-Answer: Select-Object -ExpandProperty <PropertyName> extracts and outputs the values of the specified property directly rather than returning objects with named properties.
-Path: Get-Help Select-Object -Parameter ExpandProperty
+Answer: System.DateTime object, using the AddDays() method.
+Path: Get-Date | Get-Member → (Get-Date).AddDays(90)
 
 ### Q15
-Answer: about_Pipelines (along with related topics such as about_Pipeline_Chain_Operators), found via Get-Help about_*pipeline*.
-Path: Get-Help about_*pipeline*
-## Part 2 — CMD Equivalents & Shell Comparison
+Answer: The -WhatIf parameter is documented in about_CommonParameters.
+Path: Get-Help Stop-Service -Parameter * → Get-Help about_CommonParameters
 
-### CMD 1 — Listing directory contents (dir)
-Answer: dir (with switches such as /s for subdirectories and /a:h for hidden files; PowerShell equivalent: Get-ChildItem).
-Path: cmd /c "help dir" | Out-File "labs\lab09-powershell-help\evidence\cmd-equivalents.txt" -Append
+## Result
+Locating the exact syntax in CMD required considerably more trial and error. For Q1, running sc stop /? immediately triggered syntax error 123, and sc /? only displayed a raw list of flags without clarifying how dependent services are handled. For Q7, if /? covered basic comparisons and /I for case-insensitivity, yet lacked a case-sensitive operator like -ceq, pattern matching such as -like and -match, and conceptual help articles. For Q13, wevtutil /? pointed to qe for querying event logs, forcing me to inspect wevtutil qe /? separately to discover how to filter and cap results, all without usage examples.
+Overall, CMD proved harder to navigate because its built-in help is brief and consists mostly of switch lists lacking examples or conceptual context. I hit the biggest roadblocks on Q1 in CMD when sc stop /? threw an error, and on Q13 where Get-EventLog was absent in PowerShell 7 while CMD required chaining wevtutil /? and wevtutil qe /?. PowerShell required more initial commands to narrow down the right cmdlet, but combining Get-Command, Get-Help -Parameter, Get-Member, and about_* topics made pinpointing the exact solution much more reliable once I knew where to look.
 
-### CMD 2 — Searching files (where)
-Answer: where (searches for files matching a pattern/path in PATH or specified directories; PowerShell equivalent: Get-ChildItem / Where-Object).
-Path: cmd /c "where /?" | Out-File "labs\lab09-powershell-help\evidence\cmd-equivalents.txt" -Append
+## What did not work the first time
+* For Q1, I initially ran Get-Command *Service* -Parameter * by mistake and got an error because -Parameter belongs to Get-Help, not Get-Command.
+* For Q13, I tried Get-EventLog first, which is not available in PowerShell 7, so I searched with Get-Command *event* instead and switched to Get-WinEvent.
 
-### CMD 3 — Environment variables (set)
-Answer: set (displays, sets, or removes environment variables in CMD, alongside dynamic variables like %CD%, %DATE%, %TIME%, %RANDOM%, %ERRORLEVEL%; PowerShell equivalent: $env:<NAME> and Env: provider).
-Path: cmd /c "set /?" | Out-File "labs\lab09-powershell-help\evidence\cmd-equivalents.txt" -Append
-
-## Summary — PowerShell vs. CMD
-Unlike CMD—which relies on short text-based commands and compact /? help screens with one-letter switches and few or no usage examples—PowerShell works with structured .NET objects across the pipeline and provides unified discovery tools (Get-Command, Get-Help with -Examples / -Parameter / -Full, Get-Member, and about_* conceptual topics). In this lab, working with object properties, filtering (Where-Object), sorting (Sort-Object), and expanding property values (Select-Object -ExpandProperty) took more initial mental effort than classic CMD commands, because you have to think in terms of object members and pipeline flow rather than plain text output, whereas CMD's help output was often terse and less detailed when checking specific behavior or flags.
+## Evidence
+* evidence/cmd-equivalents.txt — raw CMD help outputs saved for Q1, Q7, and Q13.
