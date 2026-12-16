@@ -20,11 +20,14 @@ Resulting symptoms:
 
 
 ```cmd
-   nslookup google.com 8.8.8.8```
+nslookup google.com 8.8.8.8
+```
 Direct lookup via 8.8.8.8 succeeded, isolating the issue to the configured DNS address on Ethernet0.
 3. Restored automatic DNS assignment via DHCP on Ethernet0 and rebooted to ensure a clean state:
-```netsh interface ip set dns name="Ethernet0" dhcp
-shutdown /r /t 0```
+```cmd
+netsh interface ip set dns name="Ethernet0" dhcp
+shutdown /r /t 0
+```
 ## Verification
 After reboot with DHCP DNS restored on `Ethernet0`:
 - `ipconfig /all` confirmed DNS servers are no longer set to `192.168.220.99`.
