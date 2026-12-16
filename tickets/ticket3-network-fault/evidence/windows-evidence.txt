@@ -1,0 +1,93 @@
+=== ipconfig /all === 
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : Aknazik07
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet0:
+
+   Connection-specific DNS Suffix  . : localdomain
+   Description . . . . . . . . . . . : Intel(R) 82574L Gigabit Network Connection
+   Physical Address. . . . . . . . . : 00-0C-29-78-04-F3
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::e01a:f067:3bad:4a37%6(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 192.168.220.129(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : ?????, 16 ??????? 2026ÿ?. 18:37:55
+   Lease Expires . . . . . . . . . . : ?????, 16 ??????? 2026ÿ?. 19:07:55
+   Default Gateway . . . . . . . . . : 192.168.220.2
+   DHCP Server . . . . . . . . . . . : 192.168.220.254
+   DHCPv6 IAID . . . . . . . . . . . : 83889193
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-B0-19-04-00-0C-29-78-04-F3
+   DNS Servers . . . . . . . . . . . : 192.168.220.2
+   Primary WINS Server . . . . . . . : 192.168.220.2
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+=== route print -4 === 
+===========================================================================
+Interface List
+  6...00 0c 29 78 04 f3 ......Intel(R) 82574L Gigabit Network Connection
+  1...........................Software Loopback Interface 1
+===========================================================================
+
+IPv4 Route Table
+===========================================================================
+Active Routes:
+Network Destination        Netmask          Gateway       Interface  Metric
+          0.0.0.0          0.0.0.0    192.168.220.2  192.168.220.129     25
+        127.0.0.0        255.0.0.0         On-link         127.0.0.1    331
+        127.0.0.1  255.255.255.255         On-link         127.0.0.1    331
+  127.255.255.255  255.255.255.255         On-link         127.0.0.1    331
+    192.168.220.0    255.255.255.0         On-link   192.168.220.129    281
+  192.168.220.129  255.255.255.255         On-link   192.168.220.129    281
+  192.168.220.255  255.255.255.255         On-link   192.168.220.129    281
+        224.0.0.0        240.0.0.0         On-link         127.0.0.1    331
+        224.0.0.0        240.0.0.0         On-link   192.168.220.129    281
+  255.255.255.255  255.255.255.255         On-link         127.0.0.1    331
+  255.255.255.255  255.255.255.255         On-link   192.168.220.129    281
+===========================================================================
+Persistent Routes:
+  None
+=== ping 8.8.8.8 === 
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=95ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=96ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=95ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=96ms TTL=128
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 95ms, Maximum = 96ms, Average = 95ms
+=== ping google.com === 
+
+Pinging google.com [142.251.20.101] with 32 bytes of data:
+Reply from 142.251.20.101: bytes=32 time=96ms TTL=128
+Reply from 142.251.20.101: bytes=32 time=97ms TTL=128
+Reply from 142.251.20.101: bytes=32 time=94ms TTL=128
+Reply from 142.251.20.101: bytes=32 time=96ms TTL=128
+
+Ping statistics for 142.251.20.101:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 94ms, Maximum = 97ms, Average = 95ms
+=== nslookup google.com === 
+Server:  UnKnown
+Address:  192.168.220.2
+
+Name:    google.com.localdomain
+Address:  142.251.20.101
+
+=== nslookup google.com 8.8.8.8 === 
+Server:  dns.google
+Address:  8.8.8.8
+
+Name:    google.com
+Addresses:  2a00:1450:400f:808::200e
+	  172.217.19.238
+
