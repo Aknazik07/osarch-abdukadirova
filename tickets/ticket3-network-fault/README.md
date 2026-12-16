@@ -48,7 +48,7 @@ In real troubleshooting, an incoming ticket rarely identifies the exact misconfi
 ---
 
 ## 5. Evidence
-Command outputs are saved as searchable plain-text logs in evidence/, supported by key milestone screenshots referenced in the transcripts:
-- **evidence/linux-evidence.txt** — Plain-text Linux terminal log (script) capturing ip route, ping -c 4 8.8.8.8, ping -c 4 google.com, /etc/netplan/00-installer-config.yaml, and ip addr.
-- - **evidence/windows-evidence.txt** — Plain-text Windows CMD output capturing ipconfig /all, route print -4, ping -n 4 8.8.8.8, ping -n 4 google.com, nslookup google.com, and nslookup google.com 8.8.8.8.
-- **transcript-linux.md & transcript-windows.md** — Step-by-step chronological diagnostic transcripts preserving real dead ends, fixes, post-reboot verification, and links to key screenshots (evidence/linux-*.png and evidence/windows-*.png).
+Command outputs are saved as searchable plain-text logs in evidence/, supported by key milestone screenshots showing the baseline, fault state, dead ends, and post-reboot verification:
+- **evidence/linux-evidence.txt** — Plain-text Linux terminal transcript (script) capturing post-fix verification of ip route (default via 192.168.220.2 dev ens33 proto static), ping -c 4 8.8.8.8 (0% packet loss), ping -c 4 google.com (0% packet loss), the restored /etc/netplan/00-installer-config.yaml configuration, and ip addr (192.168.220.150/24 on ens33).
+- **evidence/windows-evidence.txt** — Plain-text Windows CMD output capturing post-fix ipconfig /all (confirming DHCP enabled, IPv4 192.168.220.129, Default Gateway 192.168.220.2, and DNS Server 192.168.220.2), route print -4, ping, and nslookup checks.
+- **Milestone Screenshots (evidence/linux-*.png & evidence/windows-*.png)** — Visual captures documenting the initial baseline, broken state (Network is unreachable on Linux; DNS timeout against 192.168.220.99 on Windows), intermediate diagnostic dead ends, and post-reboot state referenced in transcript-linux.md and transcript-windows.md.
