@@ -1,0 +1,69 @@
+Script started on 2026-12-16 18:13:50+05:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="39"]
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ ^[[200~ip addr
+[?2004l]133;C\]666;vte.shell.preexec!\[200~ip: command not found
+]666;vte.shell.postexec=127\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ ip route
+[?2004l]133;C\]666;vte.shell.preexec!\default via [1;35m192.168.220.2 [0mdev [1;36mens33 [0mproto static 
+[1;35m192.168.220.0/24 [0mdev [1;36mens33 [0mproto kernel scope link src [1;35m192.168.220.150 [0m
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ ping -c 4 8.8.8.8
+[?2004l]133;C\]666;vte.shell.preexec!\PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=96.7 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=99.3 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=128 time=116 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=128 time=99.3 ms
+
+--- 8.8.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 96.693/102.852/116.079/7.711 ms
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ ping -c 4 google.com
+[?2004l]133;C\]666;vte.shell.preexec!\PING google.com (172.217.19.238) 56(84) bytes of data.
+64 bytes from par21s11-in-f14.1e100.net (172.217.19.238): icmp_seq=1 ttl=128 time=140 ms
+64 bytes from par21s11-in-f14.1e100.net (172.217.19.238): icmp_seq=2 ttl=128 time=99.2 ms
+64 bytes from par21s11-in-f14.1e100.net (172.217.19.238): icmp_seq=3 ttl=128 time=102 ms
+64 bytes from par21s11-in-f14.1e100.net (172.217.19.238): icmp_seq=4 ttl=128 time=99.4 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+rtt min/avg/max/mdev = 99.218/110.314/140.494/17.462 ms
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ cat /etc/netplan/00-installer-config.yaml~[22Pping -c 4 google.com[3P8.8.8.8[9Pip routeping -c 4 8.8.8.8google.comcat /etc/netplan/00-installer-config.yaml~[22Pping -c 4 google.com[3P8.8.8.8[9Pip route^[[200~ip addrsystemctl reboot -i[8Pudo rebootping -c 4 google.com[3P8.8.8.8[9Pip routesudo netplan apply[10Pip route[1P[C[C[C[C[C[C[Csudo ip route del defaultcat /etc/netplan/00-installer-config.yaml[1@nano[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1Pcat[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[26Pping -c 4 google.com[3P8.8.8.8[9Pip routesudo ip route add default via 192.168.220.2[23Pping -c 4 google.com[3P8.8.8.8[9Pip routesudo netplan apply[10Pip route[1Paddrping -c 4 8.8.8.8google.com[2Psudo netplan applychmod 600 /etc/netplan/00-installer-config.yaml[6Pat[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cbash -c 'printf "network:\n  version: 2\n  ethernets:\n    ens33:\n      renderer: networkd\n      dhcp4: false\n      addresses:\n        - 192.168.220.150/24\n      nameservers:\n        addresses: [8.8.8.8]\n      # routes:\n      #   - to: default\n      #     via: 192.168.220.2\n" > /etc/netplan/00-installer-config.yaml'[A[AEOF[K
+[K
+[K[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C      #     via: 192.168.220.2[7P- to: default[8Proutes:  addresses: [8.8.8.8][10Pnameservers:  - 192.168.220.150/24[12Paddresses:dhcp4: falserenderer: networkdens33:[K[2@ethernets[Cversion: 2[4Pnetwork:sudo tee /etc/netplan/00-installer-config.yaml > /dev/null <<'EOF'[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[36P      #     via: 192.168.220.2[7P- to: default[8Proutes:  addresses: [8.8.8.8][10Pnameservers:  - 192.168.220.150/24[12Paddresses:dhcp4: falserenderer: networkdens33:[K[2@ethernets[Cversion: 2[4Pnetwork:^[[200~sudo tee /etc/netplan/00-installer-config.yaml > /dev/null <<'EOF'[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls ~/backup[Kmkdir -p ~/backup && sudo cp /etc/netplan/*.yaml ~/backup/[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[30Psudo cat /etc/netplan/*.yaml[12Pls /etc/netplan/sudo cat /etc/netplan/*.yamlmkdir -p ~/backup && sudo cp /etc/netplan/*.yaml ~/backup/[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls ~/backup[K^[[200~sudo tee /etc/netplan/00-installer-config.yaml > /dev/null <<'EOF'[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cnetwork:[K  version: 2ethernets:[2P  ens33[C  renderer: networkd[6Pdhcp4: false[2Paddresses:  - 192.168.220.150/24[10Pnameservers:  addresses: [8.8.8.8][13P# routes:  - to: default  via: 192.168.220.2sudo tee /etc/netplan/00-installer-config.yaml > /dev/null <<'EOF'[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cnetwork:[K  version: 2ethernets:[2P  ens33[C  renderer: networkd[6Pdhcp4: false[2Paddresses:  - 192.168.220.150/24[10Pnameservers:  addresses: [8.8.8.8][13P# routes:  - to: default  via: 192.168.220.2EOF[Ksudo bash -c 'printf "network:\n  version: 2\n  ethernets:\n    ens33:\n      renderer: networkd\n      dhcp4: false\n      addresses:\n        - 192.168.220.150/24\n      nameservers:\n        addresses: [8.8.8.8]\n      # routes:\n      #   - to: default\n      #     via: 192.168.220.2\n" > /etc/netplan/00-installer-config.yaml'[A[A[61Pcat /etc/netplan/00-installer-config.yaml
+[K
+[K[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[6@hmod 600[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cnetplan apply[Kping -c 4 google.com[3P8.8.8.8[10Pip addrroutesudo netplan apply[10Pip routeping -c 4 8.8.8.8google.comsudo ip route add default via 192.168.220.2ip route[Kping -c 4 8.8.8.8google.comsudo cat /etc/netplan/00-installer-config.yaml[1@nano[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1Pcat[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[21Pip route del defaultp route[K[1@i[C[C[C[C[C[C[Csudo netplan apply[10Pip routeping -c 4 8.8.8.8google.com[9Psudo rebootystemctl reboot -i[5P^[[200~ip addr[6Pip routeping -c 4 8.8.8.8google.comcat /etc/netplan/00-installer-config.yaml~i[K
+[?2004l]133;C\]666;vte.shell.preexec!\cat: /etc/netplan/00-installer-config.yaml~: No such file or directory
+]666;vte.shell.postexec=1\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ ^?[K[7mcat /etc/netplan/*.yaml[27mcat /etc/netplan/*.yaml
+[?2004l]133;C\]666;vte.shell.preexec!\cat: /etc/netplan/00-installer-config.yaml: Permission denied
+cat: /etc/netplan/01-network-manager-all.yaml: Permission denied
+]666;vte.shell.postexec=2\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7msudo cat /etc/netplan/00-installer-config.yaml[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo cat /etc/netplan/00-installer-config.yaml
+[?2004l]133;C\]666;vte.shell.preexec!\[sudo: authenticate] Password: *********************                     *********************                     
+network:
+  version: 2
+  ethernets:
+    ens33:
+      renderer: networkd
+      dhcp4: false
+      addresses:
+        - 192.168.220.150/24
+      nameservers:
+        addresses: [8.8.8.8]
+      routes:
+        - to: default
+          via: 192.168.220.2
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ ip route[K[K[K[K[Kaddr
+[?2004l]133;C\]666;vte.shell.preexec!\1: [1;36mlo: [0m<LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback [1;33m00:00:00:00:00:00[0m brd [1;33m00:00:00:00:00:00[0m
+    inet [1;35m127.0.0.1[0m/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 [1;94m::1[0m/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: [1;36mens33: [0m<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state [1;32mUP [0mgroup default qlen 1000
+    link/ether [1;33m00:0c:29:94:31:b7[0m brd [1;33mff:ff:ff:ff:ff:ff[0m
+    altname enp2s1
+    altname enx000c299431b7
+    inet [1;35m192.168.220.150[0m/24 brd [1;35m192.168.220.255 [0mscope global ens33
+       valid_lft forever preferred_lft forever
+    inet6 [1;94mfe80::20c:29ff:fe94:31b7[0m/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ exit
+[?2004l]133;C\]666;vte.shell.preexec!\exit
+
+Script done on 2026-12-16 18:26:04+05:00 [COMMAND_EXIT_CODE="0"]
