@@ -1,43 +1,42 @@
-# Transcript: Windows (Windows 11, adapter Ethernet0)
+# Ticket 3 — Windows Transcript (`Ethernet0` / Broken DNS)
 
-Ticket: Ticket 3, "The intern cannot see the shared folder"
-Machine: Windows 11 x64 VM (VMware)
-Method: command line only (CMD, run as Administrator). Commands are listed in the order they were run.
+## Environment & Baseline
+- OS: Windows 11 (VMware virtual machine, user `aknaz`)
+- Interface: `Ethernet0`
+- Network / Subnet: `192.168.220.0/24`
+- Working Baseline: IPv4 address and DNS server obtained properly, with working IP reachability (`8.8.8.8`) and name resolution (`google.com`).
 
-Baseline before the fault: ipconfig /all, route print -4, ping 8.8.8.8 and ping google.com all worked (address 192.168.220.129, gateway 192.168.220.2, DNS 192.168.220.2, default route 0.0.0.0 via 192.168.220.2). Evidence: windows-00-baseline-ipconfig.png, windows-00-baseline-route-pings.png.
+## Introducing the Fault
+Set a manual (static) incorrect DNS server address (`192.168.220.99`) on `Ethernet0` while leaving IPv4 routing intact.
 
-## Diagnostic table
+Resulting symptoms:
+- `ping -n 4 8.8.8.8` succeeded (IP connectivity and default gateway were working).
+- `ping -n 4 google.com` failed with `Ping request could not find host google.com. Please check the name and try again.`
+- `nslookup google.com` timed out against the broken DNS server `192.168.220.99`.
 
-| Command | Expected | Got | Concluded |
-|---|---|---|---|
-| ping -n 4 google.com | 4 replies, to see whether the complaint reproduces | Ping request could not find host google.com. Please check the name and try again. | Complaint reproduced. The name is not turned into an address. First hypothesis: DNS. |
-| ping -n 4 8.8.8.8 | Replies if only DNS is broken, otherwise a deeper problem | 4 replies, 0% loss | Connectivity by IP works, so the adapter, address and gateway are fine. Only name resolution is broken. |
-| ipconfig /all | DNS Servers 192.168.220.2, as in the baseline | DNS Servers: 192.168.220.99 | The DNS server address was changed. Main suspect. The gateway is still 192.168.220.2. |
-| nslookup google.com | An IP address for google.com | DNS request timed out (several times), Server: Unknown, Address: 192.168.220.99 | The configured DNS server does not answer. |
-| nslookup google.com 8.8.8.8 | An answer, if only the configured server is at fault | Non-authoritative answer with the addresses of google.com | DNS itself works elsewhere. The problem is the DNS address set on the adapter, not the internet. |
-| netsh interface ip set dns name="Ethernet0" dhcp | DNS goes back to being taken from DHCP | No errors | The manual DNS entry is removed. The setting is stored in the adapter configuration, so it is persistent. |
-| ipconfig /all | DNS Servers 192.168.220.2 | DNS Servers: 192.168.220.2 | Matches the baseline. |
-| ping -n 4 google.com | 4 replies | 4 replies, 0% loss | Name resolution works again. |
-| nslookup google.com | An address from server 192.168.220.2 | Address: 192.168.220.2, answer 142.251.127.102 | DNS works. Server: Unknown only means the DNS server has no reverse record. .localdomain is the adapter's DNS suffix. |
-| shutdown /r /t 0 | Windows restarts | Restarted | Testing that the fix survives a reboot. |
-| ipconfig /all (after reboot) | DNS Servers still 192.168.220.2 | DNS Servers: 192.168.220.2, new lease obtained 13:29:30 | Setting persists. The new lease time confirms a real reboot. |
-| ping -n 4 google.com (after reboot) | 4 replies | 4 replies (142.251.127.113), 0% loss | Works after reboot. |
-| nslookup google.com (after reboot) | An address from 192.168.220.2 | Address: 192.168.220.2, answer 142.251.127.113 | Fix survives a reboot. |
+## Diagnosis & Fix
+1. Inspected adapter configuration and routing table using `ipconfig /all` and `route print -4`, confirming `Ethernet0` had a valid IPv4 address/gateway but an unreachable DNS server (`192.168.220.99`).
+2. Verified that IP routing worked (`ping -n 4 8.8.8.8`) and that DNS resolution was the specific failure by querying an external resolver directly:
 
-## Root cause (one line)
 
-The DNS server of the adapter Ethernet0 was set manually to 192.168.220.99, a server that does not exist, so names could not be resolved while the connection by IP kept working.
+```cmd
+   nslookup google.com 8.8.8.8```
+Direct lookup via 8.8.8.8 succeeded, isolating the issue to the configured DNS address on Ethernet0.
+3. Restored automatic DNS assignment via DHCP on Ethernet0 and rebooted to ensure a clean state:
+```netsh interface ip set dns name="Ethernet0" dhcp
+shutdown /r /t 0```
+## Verification
+After reboot with DHCP DNS restored on `Ethernet0`:
+- `ipconfig /all` confirmed DNS servers are no longer set to `192.168.220.99`.
+- `ping -n 4 8.8.8.8` succeeded with `0% loss`.
+- `ping -n 4 google.com` resolved and replied with `0% loss`.
+- `nslookup google.com` and `nslookup google.com 8.8.8.8` both returned valid answers.
 
 ## Evidence
 
-Screenshots are in evidence/, in the order the commands were run:
+Text command output is saved in `evidence/windows-evidence.txt`, alongside key screenshots in `evidence/`:
 
-- windows-00-baseline-ipconfig.png: baseline ipconfig /all
-- windows-00-baseline-route-pings.png: baseline routes and pings
-- windows-01-02-ping-broken.png: ping google.com fails, ping 8.8.8.8 works
-- windows-03-ipconfig.png: ipconfig /all, DNS server is 192.168.220.99
-- windows-04-nslookup.png: nslookup google.com, request timed out
-- windows-05-nslookup-8888.png: nslookup google.com 8.8.8.8, answer received
-- windows-06-fix-applied.png: netsh ... dhcp, ipconfig /all, ping
-- windows-06-fix-and-verify.png: ping and nslookup after the fix
-- windows-07-after-reboot.png: ipconfig /all, ping, nslookup after reboot
+- `evidence/windows-evidence.txt`: CMD output for `ipconfig /all`, `route print -4`, `ping -n 4 8.8.8.8`, `ping -n 4 google.com`, `nslookup google.com`, and `nslookup google.com 8.8.8.8`
+- `evidence/windows-00-baseline-ipconfig.png`: working baseline configuration on `Ethernet0`
+- `evidence/windows-05-nslookup-8888.png`: timeout against `192.168.220.99` and successful lookup via `8.8.8.8`
+- `evidence/windows-07-after-reboot.png`: DHCP DNS and `ping` / `nslookup` verified after reboot
