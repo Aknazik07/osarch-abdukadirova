@@ -8,7 +8,28 @@ The assignment required diagnosing and resolving two separate network connectivi
 ---
 
 ## 2. What Was Actually Needed
-In real troubleshooting, an incoming ticket rarely identifies the exact misconfigured layer or file. Instead, it presents vague symptoms (*"the VM cannot reach the internet / google.com fails"*), leaving critical technical details unspecified or misleading. Before applying fixes, it was necessary to separate what the initial problem statement omitted, where intuitive assumptions were wrong, and what had to be assumed in place of missing context:
+
+### Original Request (as received)
+> From: Madina S. (Accounts)
+> Subject: Internet not working on the new machines
+>
+> *"The intern cannot open the shared folder and says the internet is broken. I checked on my machine and everything is fine. Both new computers have the problem. It was working on Friday. Please fix today, we have reporting."*
+
+### Where the Request Was Wrong or Misleading
+- "Shared folder" vs. "the internet": The email treats a missing shared folder and "broken internet" as a single outage, without checking whether local network access, IP routing, or DNS failed. A user unable to reach a name-based resource often reports "the internet is broken" when the underlying fault is only DNS or a missing default gateway.
+- "I checked on my machine and everything is fine": One working workstation only proves that the upstream gateway and external link are up. It does not rule out per-machine configuration faults on the two new VMs.
+- "Both new computers have the problem": The wording implies a single shared root cause, but identical symptoms ("can't open things") masked two separate, machine-specific faults — a missing default route in Netplan on Linux (ens33) and a static unreachable DNS server (192.168.220.99) on Windows (Ethernet0).
+- "It was working on Friday": This indicates a configuration change happened after Friday (not a hardware failure or ISP outage), pointing directly to local network settings rather than external infrastructure.
+
+### What the Request Left Out
+- The operating systems and hostnames of the two new machines (Ubuntu Desktop and Windows 11).
+- Network interface names (ens33, Ethernet0), assigned IP addresses/subnet (192.168.220.0/24), expected gateway (192.168.220.2), and expected DNS source (DHCP / VMware forwarder).
+- Whether IP-only connectivity (ping 8.8.8.8) worked or only name resolution (google.com) failed on each machine.
+- Whether the issue was tested from the command line or only from a browser / file explorer.
+
+### What I Assumed in Place of an Answer
+- Because the email mentioned "reporting today" and asked for both new machines to be fixed, I assumed both VMs needed full, persistent network connectivity (surviving a reboot) restored to match their known-good baseline (192.168.220.0/24 with gateway 192.168.220.2) using the command line only (bash on Linux, CMD on Windows).
+- I assumed the baseline configurations captured before the fault reflected the intended production state (static IP 192.168.220.150/24 with Netplan default route on Linux; DHCP addressing and DNS on Windows) rather than introducing hardcoded workarounds like 8.8.8.8 or manual runtime routes.
 
 ### What the Request Left Out
 - Distinction Between Layer 3 Routing and DNS Name Resolution: Saying *"websites do not open"* does not specify whether raw IP packets can leave the local subnet (ping 8.8.8.8) or whether only hostname-to-IP lookup (nslookup google.com) is failing.
