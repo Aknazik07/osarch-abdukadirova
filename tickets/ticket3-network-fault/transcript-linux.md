@@ -1,48 +1,62 @@
-# Ticket 3 — Linux Transcript (ens33 / Netplan)
+# Transcript: Linux (Ubuntu Desktop, interface ens33)
 
-## Environment & Baseline
-- OS: Ubuntu Desktop (VMware virtual machine, user aknazik)
-- Interface: ens33
-- Network / Subnet: 192.168.220.0/24
-- Static IPv4: 192.168.220.150/24
-- Default Gateway / DNS: 192.168.220.2
-- Netplan Config: /etc/netplan/00-installer-config.yaml
+Ticket: Ticket 3, "The intern cannot see the shared folder"
+Machine: Ubuntu 64-bit VM (VMware), user aknazik
+Method: command line only (bash). Commands are listed in the order they were run. Dead ends are kept on purpose.
 
-Before introducing the fault, ens33 had a working static IP (192.168.220.150/24), a default route via 192.168.220.2, and working ICMP/DNS connectivity (8.8.8.8 and google.com).
+Baseline before the fault: ip addr, ip route, ping 8.8.8.8 and ping google.com all worked (address 192.168.220.128/24 via DHCP, default via 192.168.220.2). Evidence: linux-00-baseline.png.
 
-## Introducing the Fault
-In /etc/netplan/00-installer-config.yaml, the routes block (to: default -> via: 192.168.220.2) was commented out and applied via sudo netplan apply.
+## Diagnostic table
 
-Resulting symptoms:
-- ip addr still showed 192.168.220.150/24 on ens33.
-- ip route had no default via 192.168.220.2 entry (only the local 192.168.220.0/24 subnet route).
-- ping -c 4 8.8.8.8 failed (Network is unreachable).
-- ping -c 4 google.com failed (Temporary failure in name resolution).
+| Command | Expected | Got | Concluded |
+|---|---|---|---|
+| ping -c 4 google.com | 4 replies, to see whether the complaint reproduces | Temporary failure in name resolution | Complaint reproduced. Looks like DNS (first hypothesis). |
+| ping -c 4 8.8.8.8 | Replies if only DNS is broken, otherwise a deeper problem | connect: Network is unreachable | Not only DNS. "Unreachable" means the system has no route to send packets at all. |
+| ip addr | ens33 UP with a 192.168.x.x address | ens33 UP, 192.168.220.150/24 | Layers 1 and 2 are fine. The address is static, not the DHCP one from before. |
+| ip route | default via <gateway> dev ens33 | Only 192.168.220.0/24 dev ens33 proto kernel | No default route. This explains "Network is unreachable". The DNS error was only a symptom. |
+| sudo netplan apply | Re-reading the network config might bring the default route back | No errors | Dead end: nothing changed. The config itself must lack the gateway. |
+| ip route | default appears | Still no default | Confirms the dead end. |
+| ping -c 4 8.8.8.8 | Replies | Network is unreachable | No change. |
+| ping -c 4 google.com | Replies | Temporary failure in name resolution | No change. DNS is not the cause. |
+| sudo ip route add default via 192.168.220.2 | Route appears | No errors | Temporary fix, using the gateway from the working baseline. |
+| ip route | default via 192.168.220.2 | default via 192.168.220.2 dev ens33 present | Route added by hand (no proto static). |
+| ping -c 4 8.8.8.8 | 4 replies | 4 replies, 0% loss | Connectivity restored. Will not survive a reboot. |
+| ping -c 4 google.com | 4 replies | 4 replies, 0% loss | DNS works, so the fault was routing, not DNS. |
+| sudo cat /etc/netplan/00-installer-config.yaml | A routes / gateway entry | routes, to: default, via: 192.168.220.2 all commented out with # | The actual cause. The gateway is disabled in the config. |
+| sudo nano /etc/netplan/00-installer-config.yaml | Uncomment the three lines | Removed the # from routes, to, via | Config edited. |
+| sudo cat /etc/netplan/00-installer-config.yaml | Three active lines, correct indentation | routes: / - to: default / via: 192.168.220.2 correct | Ready to apply. |
+| sudo ip route del default | Manual route removed | No errors | Removing the temporary fix so that only the config is tested. |
+| p route | (typo) | p: command not found | Typo, kept for honesty. |
+| ip route | default gone | Only 192.168.220.0/24 | Original fault reproduced. |
+| sudo netplan apply | Config applied, route returns | No errors | Applied. |
+| ip route | default via 192.168.220.2 proto static | default via 192.168.220.2 dev ens33 proto static | Route now comes from the config (proto static). |
+| ping -c 4 8.8.8.8 | 4 replies | 4 replies, 0% loss | Works. |
+| ping -c 4 google.com | 4 replies | 4 replies, 0% loss | Works. |
+| sudo reboot | VM reboots | Operation inhibited by "aknazik"... user session inhibited | Dead end: the open graphical session blocks the reboot. |
+| Restart from the power menu (bypasses the inhibitor, as the error message suggested) | VM reboots | Rebooted | Workaround worked. |
+| ip route | default via 192.168.220.2 proto static | default via 192.168.220.2 dev ens33 proto static | The route is loaded from the config at boot. |
+| ping -c 4 8.8.8.8 | 4 replies | 4 replies, 0% loss | Works after reboot. |
+| ping -c 4 google.com | 4 replies | 4 replies, 0% loss | Fix survives a reboot. |
 
-## Diagnosis, Dead End & Recovery
-1. Checked interface status and routing table (ip addr, ip route) and confirmed the missing default route while the local 192.168.220.0/24 route remained active.
-2. Tested a temporary route addition to confirm the root cause:
-   `bash
-   sudo ip route add default via 192.168.220.2
-   ping -c 4 8.8.8.8
-   ping -c 4 google.com
-Connectivity worked temporarily, proving the missing default route was the cause.
-3. Hit a dead end when trying to return to a clean netplan state: ran `sudo netplan apply` while the temporary route was already present (`sudo ip route del default` was needed first to clear the manual route cleanly before re-applying netplan).
-4. Restored the `routes` configuration (`to: default`, `via: 192.168.220.2`) in `/etc/netplan/00-installer-config.yaml` and applied it.
-5. Hit a second minor snag when `sudo reboot` was blocked by an active graphical session; rebooted the VM cleanly from the desktop/VM menu and verified persistence afterward.
-
-## Verification
-After reboot and restoring `/etc/netplan/00-installer-config.yaml`:
-- `ip addr` showed `192.168.220.150/24` on `ens33` (`state UP`).
-- `ip route` showed `default via 192.168.220.2 dev ens33 proto static` and `192.168.220.0/24 dev ens33 proto kernel scope link src 192.168.220.150`.
-- `ping -c 4 8.8.8.8` succeeded with `0% packet loss`.
-- `ping -c 4 google.com` resolved and succeeded with `0% packet loss`.
+## Root cause (one line)
+The default route (routes: - to: default via: 192.168.220.2) was commented out in /etc/netplan/00-installer-config.yaml, so the machine had an address but no gateway.
 
 ## Evidence
 
-Text command output is saved in `evidence/linux-evidence.txt`, alongside key screenshots in `evidence/`:
+Text log and screenshots are in evidence/, in the order the commands were run:
 
-- `evidence/linux-evidence.txt`: terminal log (`script`) containing `ip route`, `ping -c 4 8.8.8.8`, `ping -c 4 google.com`, `/etc/netplan/00-installer-config.yaml`, and `ip addr`
-- `evidence/linux-00-baseline.png`: working baseline before introducing the fault
-- `evidence/linux-08-dead-end-and-temp-fix.png`: missing default route, dead end with `netplan apply`, and temporary `ip route add` test
-- `evidence/linux-12-after-reboot.png`: persistent default route and working `ping` after reboot
+- linux-evidence.txt: plain-text terminal log (script) capturing post-fix verification commands and Netplan config
+- linux-00-baseline.png: working state before the fault
+- linux-01-ping-google.png: ping google.com fails (name resolution)
+- linux-02-ping-8888.png: ping 8.8.8.8 fails (network unreachable)
+- linux-03-ip-addr.png: ip addr, address is present
+- linux-04-ip-route.png: ip route, no default route
+- linux-05-route-add.png: manual default route added
+- linux-06-ping-8888.png: ping 8.8.8.8 works after the manual route
+- linux-07-ping-google.png: ping google.com works after the manual route
+- linux-08-dead-end-and-temp-fix.png: netplan apply dead end, manual route, pings working
+- linux-09-netplan-cause.png: config with routes commented out (the actual cause)
+- linux-10-netplan-fixed.png: config after uncommenting routes
+- linux-11-fixed-and-applied.png: manual route removed, config applied, proto static
+- linux-12-ping-after-apply.png: pings working with the route from the config
+- linux-12-after-reboot.png: route and pings after reboot
