@@ -1,5 +1,5 @@
 EmployeeId,FullName,Department,Email,Hostname,HireDate
-E1001,Aruzhan Nurlanova,IT,a.nurlanova@innotech.kz,CHANGE-ME,2021-09-01
+E1001,Aruzhan Nurlanova,IT,a.nurlanova@innotech.kz,dfiml_07,2021-09-01
 E1002,Timur Sadykov,it,t.sadykov@innotech.kz,ALM-IT-02,2022-01-17
 E1003,Dana Abenova,I.T.,d.abenova@innotech.kz,ALM-IT-03,15.03.2020
 E1004,Yerlan Kassymov,Information Technology,y.kassymov@innotech.kz,ALM-IT-04,2023-06-05
