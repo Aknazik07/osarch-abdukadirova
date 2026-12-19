@@ -1,0 +1,7 @@
+Partner machine test (no local author paths):
+PowerShell 7.7.1
+PS C:\Users\admin> cd C:\ticket4_test
+PS C:\ticket4_test> powershell -ExecutionPolicy Bypass -File .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output; "EXIT_CODE=$LASTEXITCODE"
+Summary: rows_in=47, duplicates_removed=5, flagged_unrepairable=42, clean_exported=42
+EXIT_CODE=0
+PS C:\ticket4_test>
