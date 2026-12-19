@@ -1,1 +1,2 @@
-
+ERROR: Input file not found: .\input\NO_SUCH_FILE.csv
+EXIT_CODE=1

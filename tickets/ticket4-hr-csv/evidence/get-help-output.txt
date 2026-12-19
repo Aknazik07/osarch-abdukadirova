@@ -1,1 +1,62 @@
 
+Имя
+    C:\ticket4\Build-StaffReport.ps1
+    
+Краткий обзор
+    Cleans the HR staff export and builds a report by department.
+    
+    
+СИНТАКСИС
+    C:\ticket4\Build-StaffReport.ps1 [-InputPath] <String> [-OutputDir] <String> [<CommonParameters>]
+    
+    
+ОПИСАНИЕ
+    Removes duplicates by Email (case-insensitive), normalises Department names and dates,
+    flags records with missing required fields or invalid dates instead of silently dropping them,
+    exports staff-clean.csv and staff-report.html, and prints a summary.
+    
+
+ПАРАМЕТРЫ
+    -InputPath <String>
+        Path to the source CSV.
+        
+        Обязательно?                    true
+        Позиция?                    1
+        Значение по умолчанию                
+        Принимать входные данные конвейера?       false
+        Псевдонимы                      
+        Принимать подстановочные знаки?  false
+        
+    -OutputDir <String>
+        Directory for staff-clean.csv and staff-report.html.
+        
+        Обязательно?                    true
+        Позиция?                    2
+        Значение по умолчанию                
+        Принимать входные данные конвейера?       false
+        Псевдонимы                      
+        Принимать подстановочные знаки?  false
+        
+    <CommonParameters>
+        Этот командлет поддерживает общие параметры: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer, PipelineVariable и OutVariable. Дополнительные сведения см. в разделе
+        about_CommonParameters (https://go.microsoft.com/fwlink/?LinkID=113216). 
+    
+ВХОДНЫЕ ДАННЫЕ
+    
+ВЫХОДНЫЕ ДАННЫЕ
+    
+    -------------------------- ПРИМЕР 1 --------------------------
+    
+    PS > .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
+    
+    
+    
+    
+    
+    
+    
+СВЯЗАННЫЕ ССЫЛКИ
+
+
