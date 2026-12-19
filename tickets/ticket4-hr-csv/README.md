@@ -16,8 +16,8 @@
 1. Placed the unmodified source CSV in `input/staff-raw.csv`.
 2. Implemented parameterized `Build-StaffReport.ps1` with comment-based help, `Test-Path` validation (`exit 1`, no stack trace), normalization, deduplication, flagging, console summary, `staff-clean.csv`, and `staff-report.html`.
 3. Ran the script locally and uploaded outputs to `output/`.
-4. Collected `Get-Help`, missing-file error, and partner-machine execution evidence in `evidence/`.```
-
+4. Collected `Get-Help`, missing-file error, and partner-machine execution evidence in `evidence/`.
+```
 ```powershell
 pwsh -File .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
 - **Decision & trade-off:** Kept rows with invalid dates or missing fields in `staff-clean.csv` marked as `FLAGGED` instead of dropping them silently. Alternative: drop invalid rows before export. Trade-off: preserving flagged rows keeps an audit trail for HR so nothing disappears silently, while requiring consumers to filter by `Status` for strict payroll exports.
