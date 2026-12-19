@@ -1,1 +1,203 @@
+<#
+.SYNOPSIS
+    Cleans the HR staff export and builds a report by department.
+.DESCRIPTION
+    Removes duplicates by Email (case-insensitive), normalises Department names and dates,
+    flags records with missing required fields or invalid dates instead of silently dropping them,
+    exports staff-clean.csv and staff-report.html, and prints a summary.
+.PARAMETER InputPath
+    Path to the source CSV.
+.PARAMETER OutputDir
+    Directory for staff-clean.csv and staff-report.html.
+.EXAMPLE
+    .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
+#>
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory = $true)]
+    [string]$InputPath,
 
+    [Parameter(Mandatory = $true)]
+    [string]$OutputDir
+)
+
+if (-not (Test-Path -LiteralPath $InputPath -PathType Leaf)) {
+    [Console]::Error.WriteLine("ERROR: Input file not found: $InputPath")
+    exit 1
+}
+
+function Normalize-Department {
+    param([string]$Dept)
+    if ([string]::IsNullOrWhiteSpace($Dept)) { return "Unknown" }
+    $clean = ($Dept.Trim() -replace '\.', '').ToLowerInvariant()
+    switch ($clean) {
+        "fin"                    { return "Finance" }
+        "finance"                { return "Finance" }
+        "it"                     { return "Information Technology" }
+        "information technology" { return "Information Technology" }
+        "ops"                    { return "Operations" }
+        "operations"             { return "Operations" }
+        default                  {
+            $ti = (Get-Culture).TextInfo
+            return $ti.ToTitleCase($Dept.Trim().ToLowerInvariant())
+        }
+    }
+}
+
+function Normalize-Name {
+    param([string]$Name)
+    if ([string]::IsNullOrWhiteSpace($Name)) { return "" }
+    $trimmed = ($Name.Trim() -replace '\s+', ' ')
+    $ti = (Get-Culture).TextInfo
+    return $ti.ToTitleCase($trimmed.ToLowerInvariant())
+}
+
+function Normalize-Date {
+    param([string]$DateStr)
+    if ([string]::IsNullOrWhiteSpace($DateStr)) { return $null }
+    $formats = @('dd.MM.yyyy', 'd.M.yyyy', 'M/d/yyyy', 'MM/dd/yyyy', 'yyyy-MM-dd')
+    $culture = [System.Globalization.CultureInfo]::InvariantCulture
+    $parsed = [datetime]::MinValue
+    if ([datetime]::TryParseExact($DateStr.Trim(), $formats, $culture, [System.Globalization.DateTimeStyles]::None, [ref]$parsed)) {
+        return $parsed.ToString('yyyy-MM-dd')
+    }
+    return $null
+}
+
+$rawRows = Import-Csv -LiteralPath $InputPath
+$rowsIn = @($rawRows).Count
+
+$seenEmails = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+$duplicatesRemoved = 0
+$flaggedCount = 0
+$flaggedRows = New-Object System.Collections.Generic.List[object]
+$cleanRows = New-Object System.Collections.Generic.List[object]
+
+foreach ($row in $rawRows) {
+    $email = if ($row.Email) { $row.Email.Trim() } else { "" }
+    $empId = if ($row.EmployeeID) { $row.EmployeeID.Trim() } else { "" }
+    $fullName = Normalize-Name -Name $row.FullName
+    $dept = Normalize-Department -Dept $row.Department
+    $pos = if ($row.Position) { ($row.Position.Trim() -replace '\s+', ' ') } else { "" }
+    $hireDateNorm = Normalize-Date -DateStr $row.HireDate
+
+    $salaryVal = 0.0
+    $salaryRaw = if ($row.Salary) { ($row.Salary -replace '[^\d\.-]', '') } else { "" }
+    $salaryOk = [double]::TryParse($salaryRaw, [System.Globalization.NumberStyles]::Any, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$salaryVal)
+
+    $reasons = New-Object System.Collections.Generic.List[string]
+    if ([string]::IsNullOrWhiteSpace($empId))    { $reasons.Add("Missing EmployeeID") }
+    if ([string]::IsNullOrWhiteSpace($email))    { $reasons.Add("Missing Email") }
+    if ([string]::IsNullOrWhiteSpace($fullName)) { $reasons.Add("Missing FullName") }
+    if ($null -eq $hireDateNorm)                 { $reasons.Add("Invalid HireDate: '$($row.HireDate)'") }
+    if (-not $salaryOk)                          { $reasons.Add("Invalid Salary: '$($row.Salary)'") }
+
+    if (-not [string]::IsNullOrWhiteSpace($email)) {
+        if (-not $seenEmails.Add($email)) {
+            $duplicatesRemoved++
+            continue
+        }
+    }
+
+    $status = if ($reasons.Count -gt 0) { "FLAGGED" } else { "OK" }
+    if ($status -eq "FLAGGED") {
+        $flaggedCount++
+        $flaggedRows.Add([pscustomobject]@{
+            EmployeeID = $empId
+            FullName   = $fullName
+            Email      = $email
+            Department = $dept
+            HireDate   = $row.HireDate
+            Issues     = ($reasons -join "; ")
+        })
+    }
+
+    $cleanRows.Add([pscustomobject]@{
+        EmployeeID = $empId
+        FullName   = $fullName
+        Email      = $email.ToLowerInvariant()
+        Department = $dept
+        Position   = $pos
+        HireDate   = if ($hireDateNorm) { $hireDateNorm } else { $row.HireDate }
+        Salary     = if ($salaryOk) { [math]::Round($salaryVal, 2) } else { $row.Salary }
+        Status     = $status
+    })
+}
+
+New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
+$cleanCsvPath = Join-Path $OutputDir "staff-clean.csv"
+$reportHtmlPath = Join-Path $OutputDir "staff-report.html"
+
+$cleanRows | Export-Csv -LiteralPath $cleanCsvPath -NoTypeInformation -Encoding UTF8
+
+$deptSummary = $cleanRows |
+    Group-Object -Property Department |
+    ForEach-Object {
+        $salaries = @($_.Group | Where-Object { $_.Salary -is [double] -or ($_.Salary -match '^\d+(\.\d+)?$') } | ForEach-Object { [double]$_.Salary })
+        $totalSalary = if ($salaries.Count -gt 0) { ($salaries | Measure-Object -Sum).Sum } else { 0 }
+        [pscustomobject]@{
+            Department  = $_.Name
+            Headcount   = $_.Count
+            FlaggedRows = (@($_.Group | Where-Object { $_.Status -eq "FLAGGED" })).Count
+            TotalSalary = [math]::Round($totalSalary, 2)
+        }
+    } | Sort-Object -Property Department
+
+$grandTotalHeadcount = $cleanRows.Count
+$grandTotalSalary = [math]::Round((($deptSummary | Measure-Object -Property TotalSalary -Sum).Sum), 2)
+
+$deptRowsHtml = ($deptSummary | ForEach-Object {
+    "<tr><td>$([System.Net.WebUtility]::HtmlEncode($_.Department))</td><td>$($_.Headcount)</td><td>$($_.FlaggedRows)</td><td>$($_.TotalSalary)</td></tr>"
+}) -join "`n"
+
+$flaggedRowsHtml = if ($flaggedRows.Count -gt 0) {
+    ($flaggedRows | ForEach-Object {
+        "<tr><td>$([System.Net.WebUtility]::HtmlEncode($_.EmployeeID))</td><td>$([System.Net.WebUtility]::HtmlEncode($_.FullName))</td><td>$([System.Net.WebUtility]::HtmlEncode($_.Email))</td><td>$([System.Net.WebUtility]::HtmlEncode($_.Department))</td><td>$([System.Net.WebUtility]::HtmlEncode($_.Issues))</td></tr>"
+    }) -join "`n"
+} else {
+    "<tr><td colspan='5'>None</td></tr>"
+}
+
+$html = @"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>HR Staff Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #222; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+    .totals { font-weight: bold; background: #fafafa; }
+  </style>
+</head>
+<body>
+  <h1>HR Staff Report by Department</h1>
+  <p>Rows in: $rowsIn | Duplicates removed: $duplicatesRemoved | Flagged (unrepairable/invalid): $flaggedCount</p>
+  <table>
+    <thead>
+      <tr><th>Department</th><th>Headcount</th><th>Flagged Rows</th><th>Total Salary</th></tr>
+    </thead>
+    <tbody>
+      $deptRowsHtml
+      <tr class="totals"><td>Total</td><td>$grandTotalHeadcount</td><td>$flaggedCount</td><td>$grandTotalSalary</td></tr>
+    </tbody>
+  </table>
+  <h2>Flagged Records</h2>
+  <table>
+    <thead>
+      <tr><th>EmployeeID</th><th>FullName</th><th>Email</th><th>Department</th><th>Issues</th></tr>
+    </thead>
+    <tbody>
+      $flaggedRowsHtml
+    </tbody>
+  </table>
+</body>
+</html>
+"@
+
+Set-Content -LiteralPath $reportHtmlPath -Value $html -Encoding UTF8
+
+Write-Output "Summary: rows_in=$rowsIn, duplicates_removed=$duplicatesRemoved, flagged_unrepairable=$flaggedCount, clean_exported=$($cleanRows.Count)"
+exit 0
