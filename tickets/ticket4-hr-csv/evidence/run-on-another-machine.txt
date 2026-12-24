@@ -1,7 +1,7 @@
 Partner machine test (no local author paths):
 PowerShell 7.7.1
-PS C:\Users\admin> cd C:\ticket4_test
-PS C:\ticket4_test> powershell -ExecutionPolicy Bypass -File .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output; "EXIT_CODE=$LASTEXITCODE"
-Summary: rows_in=47, duplicates_removed=5, flagged_unrepairable=42, clean_exported=42
-EXIT_CODE=0
-PS C:\ticket4_test>
+PS C:\Windows\System32> cd C:\ticket4
+PS C:\ticket4> .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
+ВНИМАНИЕ! Параметр "NoTypeInformation" устарел. This parameter is obsolete and has no effect. The default behavior is to not include type information. Use -IncludeTypeInformation to include type information.
+Summary: rows_in=47, duplicates_removed=5, flagged_unrepairable=4, clean_exported=42
+PS C:\ticket4>
