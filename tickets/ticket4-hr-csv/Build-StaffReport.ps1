@@ -2,9 +2,10 @@
 .SYNOPSIS
     Cleans the HR staff export and builds a report by department.
 .DESCRIPTION
-    Removes duplicates by Email (case-insensitive), normalises Department names and dates,
-    flags records with missing required fields or invalid dates instead of silently dropping them,
-    exports staff-clean.csv and staff-report.html, and prints a summary.
+    Removes duplicates by Email (case-insensitive, trimmed), normalises Department names
+    and dates (yyyy-MM-dd), flags records with missing required fields, unknown departments,
+    or invalid dates/salaries instead of silently dropping them, exports staff-clean.csv and
+    staff-report.html, and prints a summary.
 .PARAMETER InputPath
     Path to the source CSV.
 .PARAMETER OutputDir
@@ -26,22 +27,28 @@ if (-not (Test-Path -LiteralPath $InputPath -PathType Leaf)) {
     exit 1
 }
 
-function Normalize-Department {
+$DepartmentMap = @{
+    "fin"                    = "Finance"
+    "finance"                = "Finance"
+    "hr"                     = "Human Resources"
+    "human resources"        = "Human Resources"
+    "it"                     = "Information Technology"
+    "information technology" = "Information Technology"
+    "ops"                    = "Operations"
+    "operations"             = "Operations"
+    "sales"                  = "Sales"
+}
+
+function Resolve-Department {
     param([string]$Dept)
-    if ([string]::IsNullOrWhiteSpace($Dept)) { return "Unknown" }
-    $clean = ($Dept.Trim() -replace '\.', '').ToLowerInvariant()
-    switch ($clean) {
-        "fin"                    { return "Finance" }
-        "finance"                { return "Finance" }
-        "it"                     { return "Information Technology" }
-        "information technology" { return "Information Technology" }
-        "ops"                    { return "Operations" }
-        "operations"             { return "Operations" }
-        default                  {
-            $ti = (Get-Culture).TextInfo
-            return $ti.ToTitleCase($Dept.Trim().ToLowerInvariant())
-        }
+    if ([string]::IsNullOrWhiteSpace($Dept)) {
+        return [pscustomobject]@{ Value = "Unknown"; Known = $false }
     }
+    $clean = (($Dept.Trim() -replace '\.', '') -replace '\s+', ' ').ToLowerInvariant()
+    if ($DepartmentMap.ContainsKey($clean)) {
+        return [pscustomobject]@{ Value = $DepartmentMap[$clean]; Known = $true }
+    }
+    return [pscustomobject]@{ Value = $Dept.Trim(); Known = $false }
 }
 
 function Normalize-Name {
@@ -55,7 +62,13 @@ function Normalize-Name {
 function Normalize-Date {
     param([string]$DateStr)
     if ([string]::IsNullOrWhiteSpace($DateStr)) { return $null }
-    $formats = @('dd.MM.yyyy', 'd.M.yyyy', 'M/d/yyyy', 'MM/dd/yyyy', 'yyyy-MM-dd')
+    [string[]]$formats = @(
+        'yyyy-MM-dd',
+        'dd.MM.yyyy',
+        'd.M.yyyy',
+        'M/d/yyyy',
+        'MM/dd/yyyy'
+    )
     $culture = [System.Globalization.CultureInfo]::InvariantCulture
     $parsed = [datetime]::MinValue
     if ([datetime]::TryParseExact($DateStr.Trim(), $formats, $culture, [System.Globalization.DateTimeStyles]::None, [ref]$parsed)) {
@@ -74,23 +87,22 @@ $flaggedRows = New-Object System.Collections.Generic.List[object]
 $cleanRows = New-Object System.Collections.Generic.List[object]
 
 foreach ($row in $rawRows) {
-    $email = if ($row.Email) { $row.Email.Trim() } else { "" }
+    $email = if ($row.Email) { $row.Email.Trim().ToLowerInvariant() } else { "" }
     $empId = if ($row.EmployeeID) { $row.EmployeeID.Trim() } else { "" }
     $fullName = Normalize-Name -Name $row.FullName
-    $dept = Normalize-Department -Dept $row.Department
+    $deptInfo = Resolve-Department -Dept $row.Department
+    $dept = $deptInfo.Value
     $pos = if ($row.Position) { ($row.Position.Trim() -replace '\s+', ' ') } else { "" }
     $hireDateNorm = Normalize-Date -DateStr $row.HireDate
 
     $salaryVal = 0.0
     $salaryRaw = if ($row.Salary) { ($row.Salary -replace '[^\d\.-]', '') } else { "" }
-    $salaryOk = [double]::TryParse($salaryRaw, [System.Globalization.NumberStyles]::Any, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$salaryVal)
-
-    $reasons = New-Object System.Collections.Generic.List[string]
-    if ([string]::IsNullOrWhiteSpace($empId))    { $reasons.Add("Missing EmployeeID") }
-    if ([string]::IsNullOrWhiteSpace($email))    { $reasons.Add("Missing Email") }
-    if ([string]::IsNullOrWhiteSpace($fullName)) { $reasons.Add("Missing FullName") }
-    if ($null -eq $hireDateNorm)                 { $reasons.Add("Invalid HireDate: '$($row.HireDate)'") }
-    if (-not $salaryOk)                          { $reasons.Add("Invalid Salary: '$($row.Salary)'") }
+    $salaryOk = [double]::TryParse(
+        $salaryRaw,
+        [System.Globalization.NumberStyles]::Any,
+        [System.Globalization.CultureInfo]::InvariantCulture,
+        [ref]$salaryVal
+    )
 
     if (-not [string]::IsNullOrWhiteSpace($email)) {
         if (-not $seenEmails.Add($email)) {
@@ -98,6 +110,14 @@ foreach ($row in $rawRows) {
             continue
         }
     }
+
+    $reasons = New-Object System.Collections.Generic.List[string]
+    if ([string]::IsNullOrWhiteSpace($empId))    { $reasons.Add("Missing EmployeeID") }
+    if ([string]::IsNullOrWhiteSpace($email))    { $reasons.Add("Missing Email") }
+    if ([string]::IsNullOrWhiteSpace($fullName)) { $reasons.Add("Missing FullName") }
+    if (-not $deptInfo.Known)                    { $reasons.Add("Unknown Department: '$($row.Department)'") }
+    if ($null -eq $hireDateNorm)                 { $reasons.Add("Invalid HireDate: '$($row.HireDate)'") }
+    if (-not $salaryOk -or $salaryVal -le 0)     { $reasons.Add("Invalid Salary: '$($row.Salary)'") }
 
     $status = if ($reasons.Count -gt 0) { "FLAGGED" } else { "OK" }
     if ($status -eq "FLAGGED") {
@@ -115,10 +135,10 @@ foreach ($row in $rawRows) {
     $cleanRows.Add([pscustomobject]@{
         EmployeeID = $empId
         FullName   = $fullName
-        Email      = $email.ToLowerInvariant()
+        Email      = $email
         Department = $dept
         Position   = $pos
-        HireDate   = if ($hireDateNorm) { $hireDateNorm } else { $row.HireDate }
+        HireDate   = if ($hireDateNorm) { $hireDateNorm } else { $row.HireDate.Trim() }
         Salary     = if ($salaryOk) { [math]::Round($salaryVal, 2) } else { $row.Salary }
         Status     = $status
     })
