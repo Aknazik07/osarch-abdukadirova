@@ -77,72 +77,96 @@ function Normalize-Date {
     return $null
 }
 
-$rawRows = Import-Csv -LiteralPath $InputPath
+function Try-ParseSalary {
+    param([string]$Raw)
+    if ([string]::IsNullOrWhiteSpace($Raw)) { return $null }
+    $cleaned = ($Raw.Trim() -replace '[^\d\.,-]', '')
+    if ($cleaned -notmatch '^-?\d+([.,]\d+)?$') { return $null }
+    $normalized = $cleaned -replace ',', '.'
+    $val = 0.0
+    if ([double]::TryParse($normalized, [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$val)) {
+        return [math]::Round($val, 2)
+    }
+    return $null
+}
+
+$importParams = @{ LiteralPath = $InputPath }
+if ($PSVersionTable.PSVersion.Major -ge 7) {
+    $importParams['Encoding'] = 'UTF8'
+}
+$rawRows = Import-Csv @importParams
 $rowsIn = @($rawRows).Count
 
 $seenEmails = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+$seenFallbackKeys = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
 $duplicatesRemoved = 0
-$flaggedCount = 0
 $flaggedRows = New-Object System.Collections.Generic.List[object]
 $cleanRows = New-Object System.Collections.Generic.List[object]
 
 foreach ($row in $rawRows) {
-    $email = if ($row.Email) { $row.Email.Trim().ToLowerInvariant() } else { "" }
+    $emailRaw = if ($row.Email) { $row.Email.Trim() } else { "" }
+    $emailKey = $emailRaw.ToLowerInvariant()
     $empId = if ($row.EmployeeID) { $row.EmployeeID.Trim() } else { "" }
     $fullName = Normalize-Name -Name $row.FullName
-    $deptInfo = Resolve-Department -Dept $row.Department
-    $dept = $deptInfo.Value
+    $deptRaw = if ($row.Department) { $row.Department.Trim() } else { "" }
+    $hireDateRaw = if ($row.HireDate) { $row.HireDate.Trim() } else { "" }
+    $salaryRaw = if ($row.Salary) { $row.Salary.Trim() } else { "" }
     $pos = if ($row.Position) { ($row.Position.Trim() -replace '\s+', ' ') } else { "" }
-    $hireDateNorm = Normalize-Date -DateStr $row.HireDate
 
-    $salaryVal = 0.0
-    $salaryRaw = if ($row.Salary) { ($row.Salary -replace '[^\d\.-]', '') } else { "" }
-    $salaryOk = [double]::TryParse(
-        $salaryRaw,
-        [System.Globalization.NumberStyles]::Any,
-        [System.Globalization.CultureInfo]::InvariantCulture,
-        [ref]$salaryVal
-    )
-
-    if (-not [string]::IsNullOrWhiteSpace($email)) {
-        if (-not $seenEmails.Add($email)) {
-            $duplicatesRemoved++
-            continue
-        }
+    $isDup = $false
+    if (-not [string]::IsNullOrWhiteSpace($emailKey)) {
+        if (-not $seenEmails.Add($emailKey)) { $isDup = $true }
+    } elseif (-not [string]::IsNullOrWhiteSpace($empId)) {
+        $fallbackKey = "id:$empId|name:$($fullName.ToLowerInvariant())"
+        if (-not $seenFallbackKeys.Add($fallbackKey)) { $isDup = $true }
     }
 
+    if ($isDup) {
+        $duplicatesRemoved++
+        continue
+    }
+
+    $deptInfo = Resolve-Department -Dept $deptRaw
+    $dept = $deptInfo.Value
+    $hireDateNorm = Normalize-Date -DateStr $hireDateRaw
+    $salaryVal = Try-ParseSalary -Raw $salaryRaw
+
     $reasons = New-Object System.Collections.Generic.List[string]
-    if ([string]::IsNullOrWhiteSpace($empId))    { $reasons.Add("Missing EmployeeID") }
-    if ([string]::IsNullOrWhiteSpace($email))    { $reasons.Add("Missing Email") }
-    if ([string]::IsNullOrWhiteSpace($fullName)) { $reasons.Add("Missing FullName") }
-    if (-not $deptInfo.Known)                    { $reasons.Add("Unknown Department: '$($row.Department)'") }
-    if ($null -eq $hireDateNorm)                 { $reasons.Add("Invalid HireDate: '$($row.HireDate)'") }
-    if (-not $salaryOk -or $salaryVal -le 0)     { $reasons.Add("Invalid Salary: '$($row.Salary)'") }
+    if ([string]::IsNullOrWhiteSpace($empId))       { $reasons.Add("Missing EmployeeID") }
+    if ([string]::IsNullOrWhiteSpace($emailKey))    { $reasons.Add("Missing Email") }
+    if ([string]::IsNullOrWhiteSpace($fullName))    { $reasons.Add("Missing FullName") }
+    if (-not $deptInfo.Known)                       { $reasons.Add("Unknown Department: '$deptRaw'") }
+    if ($null -eq $hireDateNorm)                    { $reasons.Add("Invalid HireDate: '$hireDateRaw'") }
+    if ($null -eq $salaryVal -or $salaryVal -le 0)  { $reasons.Add("Invalid Salary: '$salaryRaw'") }
 
     $status = if ($reasons.Count -gt 0) { "FLAGGED" } else { "OK" }
+    $issuesText = $reasons -join "; "
+
     if ($status -eq "FLAGGED") {
-        $flaggedCount++
         $flaggedRows.Add([pscustomobject]@{
             EmployeeID = $empId
             FullName   = $fullName
-            Email      = $email
+            Email      = $emailKey
             Department = $dept
-            HireDate   = $row.HireDate
-            Issues     = ($reasons -join "; ")
+            HireDate   = $hireDateRaw
+            Issues     = $issuesText
         })
     }
 
     $cleanRows.Add([pscustomobject]@{
         EmployeeID = $empId
         FullName   = $fullName
-        Email      = $email
+        Email      = $emailKey
         Department = $dept
         Position   = $pos
-        HireDate   = if ($hireDateNorm) { $hireDateNorm } else { $row.HireDate.Trim() }
-        Salary     = if ($salaryOk) { [math]::Round($salaryVal, 2) } else { $row.Salary }
+        HireDate   = if ($hireDateNorm) { $hireDateNorm } else { $hireDateRaw }
+        Salary     = if ($null -ne $salaryVal) { $salaryVal } else { $salaryRaw }
         Status     = $status
+        Issues     = $issuesText
     })
 }
+
+$flaggedCount = (@($cleanRows | Where-Object { $_.Status -eq "FLAGGED" })).Count
 
 New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
 $cleanCsvPath = Join-Path $OutputDir "staff-clean.csv"
@@ -153,7 +177,7 @@ $cleanRows | Export-Csv -LiteralPath $cleanCsvPath -NoTypeInformation -Encoding 
 $deptSummary = $cleanRows |
     Group-Object -Property Department |
     ForEach-Object {
-        $salaries = @($_.Group | Where-Object { $_.Salary -is [double] -or ($_.Salary -match '^\d+(\.\d+)?$') } | ForEach-Object { [double]$_.Salary })
+        $salaries = @($_.Group | Where-Object { $_.Salary -is [double] -or $_.Salary -is [decimal] } | ForEach-Object { [double]$_.Salary })
         $totalSalary = if ($salaries.Count -gt 0) { ($salaries | Measure-Object -Sum).Sum } else { 0 }
         [pscustomobject]@{
             Department  = $_.Name
