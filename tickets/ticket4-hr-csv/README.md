@@ -23,7 +23,7 @@
 ## 4. Evidence
 - [evidence/get-help-output.txt](evidence/get-help-output.txt) — Proves updated comment-based help and `Get-Help -Full` match the current `Build-StaffReport.ps1` behavior.
 - [evidence/missing-file-error.txt](evidence/missing-file-error.txt) — Proves a missing input file prints a clear error message (`ERROR: Input file not found: ...`) and exits with `ExitCode=1`.
-- [evidence/run-on-another-machine.txt](evidence/run-on-another-machine.txt) — Proves the re-run after fixes produces `Summary: rows_in=47, duplicates_removed=5, flagged_unrepairable=4, clean_exported=42` (verify/note whether the capture was taken on a partner machine vs. local author path).
+- [evidence/run-on-another-machine.txt](evidence/run-on-another-machine.txt) — Proves the re-run after fixes produces `Summary: rows_in=47, duplicates_removed=5, flagged_unrepairable=4, clean_exported=42` (capture was taken on a partner machine ).
 
 ## 5. What I would do differently
 Check the summary line (`flagged_unrepairable` vs. `clean_exported`) and department totals before every commit, export a separate `flagged-rows.csv` alongside `staff-clean.csv`, and add an automated smoke test (including missing-file exit code and `yyyy-MM-dd` date checks) so regressions are caught before submission.
