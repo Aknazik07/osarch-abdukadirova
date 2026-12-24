@@ -1,2 +1,3 @@
-ERROR: Input file not found: .\input\NO_SUCH_FILE.csv
-EXIT_CODE=1
+Proof: missing input file produces a clear error message and non-zero exit code (1).
+ERROR: Input file not found: .\input\does-not-exist.csv
+ExitCode=1
