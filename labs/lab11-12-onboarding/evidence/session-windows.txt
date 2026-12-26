@@ -1,1 +1,125 @@
+**********************
+PowerShell transcript start
+Start time: 20261227004356
+Username: AKNAZIK07\aknaz
+RunAs User: AKNAZIK07\aknaz
+Configuration Name: 
+Machine: AKNAZIK07 (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe
+Process ID: 6612
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is .\evidence\session-windows.txt
+PS C:\lab\labs\lab11-12-onboarding> Get-Help .\scripts\tool.ps1 -Examples
 
+NAME
+    C:\lab\labs\lab11-12-onboarding\scripts\tool.ps1
+
+SYNOPSIS
+    Admin helper for disk, users, account checks, and onboarding.
+
+
+    -------------------------- EXAMPLE 1 --------------------------
+
+    PS > .\scripts\tool.ps1 -Action Disk
+
+
+
+
+
+
+    -------------------------- EXAMPLE 2 --------------------------
+
+    PS > .\scripts\tool.ps1 -Action Check -UserName dabenova
+
+
+
+
+
+
+
+
+PS C:\lab\labs\lab11-12-onboarding> "" | .\scripts\tool.ps1
+tool.ps1: The input object cannot be bound to any parameters for the command either because the command does not take pipeline input or the input and its properties do not match any of the parameters that take pipeline input.
+tool.ps1: The input object cannot be bound to any parameters for the command either because the command does not take pipeline input or the input and its properties do not match any of the parameters that take pipeline input.
+WARNING: Module Microsoft.PowerShell.LocalAccounts is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+1) Disk
+2) Users
+3) Check
+4) NewUser
+PS C:\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Disk
+WARNING: Module Microsoft.PowerShell.LocalAccounts is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+
+Name           Used (GB)     Free (GB) Provider      Root                                                    CurrentLocation
+----           ---------     --------- --------      ----                                                    ---------------
+C                  25,94         36,90 FileSystem    C:\                                        lab\labs\lab11-12-onboarding
+D                                      FileSystem    D:\
+Temp               25,94         36,90 FileSystem    C:\Users\aknaz\AppData\Local\Temp\
+
+PS C:\lab\labs\lab11-12-onboarding> .\s
+.\s: The term '.\s' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+.\s: The term '.\s' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\lab\labs\lab11-12-onboarding> CommandInvocation(Get-Command): "Get-Command"
+>> ParameterBinding(Get-Command): name="UseFuzzyMatching"; value="True"
+>> ParameterBinding(Get-Command): name="FuzzyMinimumDistance"; value="1"
+>> ParameterBinding(Get-Command): name="Name"; value=".\s"
+>> CommandInvocation(Select-Object): "Select-Object"
+>> ParameterBinding(Select-Object): name="First"; value="5"
+>> ParameterBinding(Select-Object): name="Unique"; value="True"
+>> ParameterBinding(Select-Object): name="ExpandProperty"; value="Name"
+PS C:\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Check
+WARNING: Module Microsoft.PowerShell.LocalAccounts is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+PS C:\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Check -UserName 1x
+WARNING: Module Microsoft.PowerShell.LocalAccounts is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+PS C:\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Check -UserName dabenova
+WARNING: Module Microsoft.PowerShell.LocalAccounts is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+The user name could not be found.
+
+More help is available by typing NET HELPMSG 2221.
+PS C:\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action NewUser -UserName dabenova
+WARNING: Module Microsoft.PowerShell.LocalAccounts is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+The command completed successfully.
+PS C:\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Check -UserName dabenova
+WARNING: Module Microsoft.PowerShell.LocalAccounts is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+User name                    dabenova
+Full Name
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            27.12.2026 00:48:06
+Password expires             07.02.2027 00:48:06
+Password changeable          27.12.2026 00:48:06
+Password required            No
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships      *staff                *Users
+Global Group memberships     *None
+The command completed successfully.
+PS C:\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action NewUser -UserName dabenova
+WARNING: Module Microsoft.PowerShell.LocalAccounts is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+PS C:\lab\labs\lab11-12-onboarding> Stop-Transcript
+**********************
+PowerShell transcript end
+End time: 20261227005100
+**********************

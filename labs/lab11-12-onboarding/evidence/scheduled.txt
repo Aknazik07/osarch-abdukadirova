@@ -1,1 +1,90 @@
 
+--- Windows Task Scheduler ---
+
+LastRunTime        : 27.12.2026 00:56:12
+LastTaskResult     : 0
+NextRunTime        : 27.12.2026 00:57:11
+NumberOfMissedRuns : 0
+TaskName           : Lab11-Disk
+TaskPath           : 
+PSComputerName     : 
+
+
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+* * * * * /home/aknazik/lab11-12/scripts/tool.sh disk >> /home/aknazik/disk.log 2>&1
+
+--- disk.log ---
+Command 'backup' not found, but can be installed with:
+sudo apt install openafs-client
+Command 'backup' not found, but can be installed with:
+sudo apt install openafs-client
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  2.9M  1.1G   1% /run
+/dev/sda2        20G   10G  8.6G  54% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.7G  8.0K  2.7G   1% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+tmpfs           537M  100K  536M   1% /run/user/1000
+/dev/sr0        108M  108M     0 100% /run/media/aknazik/CDROM
+/dev/sr1        6.1G  6.1G     0 100% /run/media/aknazik/Ubuntu 26.04.1 LTS amd64
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  2.9M  1.1G   1% /run
+/dev/sda2        20G   10G  8.6G  54% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.7G  8.0K  2.7G   1% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+tmpfs           537M  100K  536M   1% /run/user/1000
+/dev/sr0        108M  108M     0 100% /run/media/aknazik/CDROM
+/dev/sr1        6.1G  6.1G     0 100% /run/media/aknazik/Ubuntu 26.04.1 LTS amd64
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  2.9M  1.1G   1% /run
+/dev/sda2        20G   10G  8.6G  54% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.7G  8.0K  2.7G   1% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+tmpfs           537M  100K  536M   1% /run/user/1000
+/dev/sr0        108M  108M     0 100% /run/media/aknazik/CDROM
+/dev/sr1        6.1G  6.1G     0 100% /run/media/aknazik/Ubuntu 26.04.1 LTS amd64
+
+Name           Used (GB)     Free (GB) Provider      Root                                     CurrentLocation
+----           ---------     --------- --------      ----                                     ---------------
+C                  25.64         37.20 FileSystem    C:\                                     WINDOWS\system32
+D                                      FileSystem    D:\                                                     
+
+
+
+Name           Used (GB)     Free (GB) Provider      Root                                     CurrentLocation
+----           ---------     --------- --------      ----                                     ---------------
+C                  25.64         37.20 FileSystem    C:\                                     WINDOWS\system32
+D                                      FileSystem    D:\                                                     
+
+
+

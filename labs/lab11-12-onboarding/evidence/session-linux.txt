@@ -1,1 +1,56 @@
+Script started on 2026-12-26 22:12:55+05:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="39"]
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [K]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [K]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7m~/lab11-12/scripts/tool.sh disk[27m~/lab11-12/scripts/tool.sh disk
+[?2004l]133;C\]666;vte.shell.preexec!\Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  2.9M  1.1G   1% /run
+/dev/sda2        20G   10G  8.6G  54% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.7G  8.0K  2.7G   1% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+tmpfs           537M  104K  536M   1% /run/user/1000
+/dev/sr0        108M  108M     0 100% /run/media/aknazik/CDROM
+/dev/sr1        6.1G  6.1G     0 100% /run/media/aknazik/Ubuntu 26.04.1 LTS amd64
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ ^[[200~~/lab11-12/scripts/tool.sh users~[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7m~/lab11-12/scripts/tool.sh users[27m~/lab11-12/scripts/tool.sh users
+[?2004l]133;C\]666;vte.shell.preexec!\1000     seat0        2026-12-16 18:10
+1000     tty2         2026-12-16 18:10
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7m~/lab11-12/scripts/tool.sh check dabenova || echo "exit=$?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C~/lab11-12/scripts/tool.sh check dabenova || echo "exit=$?"
+[?2004l]133;C\]666;vte.shell.preexec!\id: 'dabenova': no such user
+exit=1
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7m~/lab11-12/scripts/tool.sh -h[27m~/lab11-12/scripts/tool.sh -h
+[?2004l]133;C\]666;vte.shell.preexec!\Usage: ./tool.sh [disk|users|check <user>|newuser <user>|-h]
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7m~/lab11-12/scripts/tool.sh dsk || echo "exit=$?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1P~/lab11-12/scripts/tool.sh dsk || echo "exit=$?[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7m~/lab11-12/scripts/tool.sh dsk || echo "exit=$?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C~/lab11-12/scripts/tool.sh dsk || echo "exit=$?"
+[?2004l]133;C\]666;vte.shell.preexec!\tool.sh: 'dsk' is not an entry. Use disk, users, check or newuser.
+exit=2
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ ^[[200~~/lab11-12/scripts/tool.sh check || echo "exit=$?"~[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7m~/lab11-12/scripts/tool.sh check || echo "exit=$?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C~/lab11-12/scripts/tool.sh check || echo "exit=$?"
+[?2004l]133;C\]666;vte.shell.preexec!\tool.sh: give a user name, for example: tool.sh check dabenova
+exit=2
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7m~/lab11-12/scripts/tool.sh check 1x || echo "exit=$?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C~/lab11-12/scripts/tool.sh check 1x || echo "exit=$?"
+[?2004l]133;C\]666;vte.shell.preexec!\tool.sh: user name must be 3-16 lowercase letters or digits, got '1x'
+exit=2
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ ^[[200~sudo ~/lab11-12/scripts/tool.sh newuser dabenova~[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7msudo ~/lab11-12/scripts/tool.sh newuser dabenova[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo ~/lab11-12/scripts/tool.sh newuser dabenova
+[?2004l]133;C\]666;vte.shell.preexec!\[sudo: authenticate] Password: *********************                     
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7m~/lab11-12/scripts/tool.sh check dabenova[27m~/lab11-12/scripts/tool.sh check dabenova
+[?2004l]133;C\]666;vte.shell.preexec!\uid=1001(dabenova) gid=1001(dabenova) groups=1001(dabenova),50(staff)
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7msudo ~/lab11-12/scripts/tool.sh newuser dabenova || echo "exit=$?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo ~/lab11-12/scripts/tool.sh newuser dabenova || echo "exit=$?"
+[?2004l]133;C\]666;vte.shell.preexec!\tool.sh: account 'dabenova' already exists - nothing changed
+exit=3
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7mprintf "disk\n" | ~/lab11-12/scripts/tool.sh[27mprintf "disk\n" | ~/lab11-12/scripts/tool.sh
+[?2004l]133;C\]666;vte.shell.preexec!\1) disk  2) users  3) check  4) newuser
+Entry: Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  2.9M  1.1G   1% /run
+/dev/sda2        20G   10G  8.6G  54% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.7G  8.0K  2.7G   1% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+tmpfs           537M  100K  536M   1% /run/user/1000
+/dev/sr0        108M  108M     0 100% /run/media/aknazik/CDROM
+/dev/sr1        6.1G  6.1G     0 100% /run/media/aknazik/Ubuntu 26.04.1 LTS amd64
+]666;vte.shell.postexec=0\]7;file://aknazik-VMware-Virtual-Platform/home/aknazik\]0;aknazik@aknazik-VMware-Virtual-Platform:~\]666;vte.shell.precmd!\[?2004h]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ [7mexit[27m
+[7mls -ld /home/dabenova[27m[A]0;aknazik@aknazik-VMware-Virtual-Platform: ~[01;32maknazik@aknazik-VMware-Virtual-Platform[00m:[01;34m~[00m$ exit
+ls -ld /home/dabenova
+[?2004l]133;C\]666;vte.shell.preexec!\exit
 
+Script done on 2026-12-26 22:43:23+05:00 [COMMAND_EXIT_CODE="0"]
