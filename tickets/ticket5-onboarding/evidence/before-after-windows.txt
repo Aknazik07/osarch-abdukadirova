@@ -1,1 +1,15 @@
+=== BEFORE ===
 
+=== ONBOARD ===
+Created disabled account 't5win' (group: none) and logged action.
+=== AFTER ONBOARD ===
+Name    : t5win
+Enabled : False
+=== OFFBOARD ===
+Disabled 't5win', removed from 0 group(s), preserved profile (False), and logged action.
+=== AFTER OFFBOARD ===
+Name    : t5win
+Enabled : False
+=== LOG ===
+2026-12-29T17:45:41Z ACTION=ONBOARD OS=windows USER=t5win GROUP=none ACCOUNT_DISABLED_UNTIL_PROVISION=true
+2026-12-29T17:45:42Z ACTION=OFFBOARD OS=windows USER=t5win REMOVED_GROUPS=0 PROFILE_PRESERVED=False
