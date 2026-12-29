@@ -5,4 +5,3 @@ license: GNU General Public License, version 3
 website: https://www.shellcheck.net
 === shellcheck onboard.sh offboard.sh ===
 EXIT=0
-aknazik@aknazik-VMware-Virtual-Platform:~/t5$
