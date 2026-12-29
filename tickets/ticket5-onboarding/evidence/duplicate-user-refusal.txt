@@ -1,1 +1,3 @@
-
+=== LINUX DUPLICATE REFUSAL ===
+Refused: user 'aknazik' already exists. No changes made.
+EXIT=1
