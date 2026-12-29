@@ -7,4 +7,4 @@
 
 | Tool | What it was used for | Verification |
 | :--- | :--- | :--- |
-| Gemini | Drafting/reviewing documentation, checking structure against course requirements, and discussing OS/PowerShell troubleshooting ideas | All commands, scripts, and outputs were tested and verified locally |
+| Gemini | Drafting or reviewing documentation, checking structure against course requirements, and discussing OS/PowerShell troubleshooting ideas | All commands, scripts, and outputs were tested and verified locally |
