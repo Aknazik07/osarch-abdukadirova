@@ -46,7 +46,7 @@ Deleting former employees' accounts is the wrong operational action: it breaks i
 ## 4. Evidence
 * [evidence/shellcheck-clean.txt](evidence/shellcheck-clean.txt) — proves `onboard.sh` and `offboard.sh` pass ShellCheck with no findings.
 * [evidence/before-after-linux.txt](evidence/before-after-linux.txt) — proves Linux onboarding (disabled state), offboarding, and log output.
-* [evidence/before-after-windows.txt](evidence/before-after-windows.txt) — proves Windows onboarding/offboarding for `t5win` (`Enabled : False`), profile preservation check, and UTC `ACTION=ONBOARD` / `ACTION=OFFBOARD` log entries.
+* [evidence/before-after-windows.txt](evidence/before-after-windows.txt) — proves Windows onboarding/offboarding for `t5win` (`Enabled : False`), profile-preservation flag check (PROFILE_PRESERVED=False prior to first sign-in), and UTC `ACTION=ONBOARD` / `ACTION=OFFBOARD` log entries.
 * [evidence/duplicate-user-refusal.txt](evidence/duplicate-user-refusal.txt) — proves both Linux and Windows refuse duplicate account creation with exit code `1`.
 
 ## 5. What I would do differently
