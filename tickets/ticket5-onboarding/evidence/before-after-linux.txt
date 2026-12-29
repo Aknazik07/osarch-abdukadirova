@@ -1,1 +1,13 @@
-
+=== BEFORE ===
+id: 't5test': no such user
+=== ONBOARD ===
+Onboarded user 't5test' (password locked until first login setup).
+=== AFTER ONBOARD ===
+uid=1002(t5test) gid=100(users) groups=100(users)
+=== OFFBOARD ===
+Offboarded user 't5test'. Home preserved at '/home/t5test'.
+=== AFTER OFFBOARD ===
+uid=1002(t5test) gid=100(users) groups=100(users)
+=== LOG ===
+2026-12-19T13:22:35Z ACTION=ONBOARD OS=linux USER=t5test GROUP=users HOME=/home/t5test
+2026-12-19T13:22:36Z ACTION=OFFBOARD OS=linux USER=t5test GROUPS_CLEARED=yes HOME_PRESERVED=/home/t5test
