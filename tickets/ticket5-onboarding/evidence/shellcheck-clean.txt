@@ -1,11 +1,3 @@
-{
-  echo "=== shellcheck --version ==="
-  shellcheck --version | head -n 5
-  echo "=== shellcheck onboard.sh offboard.sh ==="
-  shellcheck onboard.sh offboard.sh
-  echo "EXIT=$?"
-} > shellcheck-clean.txt 2>&1
-cat shellcheck-clean.txt
 === shellcheck --version ===
 ShellCheck - shell script analysis tool
 version: 0.11.0
