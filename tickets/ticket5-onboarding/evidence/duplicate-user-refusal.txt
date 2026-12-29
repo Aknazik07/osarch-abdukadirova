@@ -1,10 +1,10 @@
 === LINUX DUPLICATE REFUSAL ===
 Refused: user 'aknazik' already exists. No changes made.
 EXIT=1
+--- WINDOWS DUPLICATE REFUSAL ---
 Write-Error: C:\t5\New-Employee.ps1:31
 Line |
   31 |      Write-Error "Refused: local user '$Username' already exists. No c .
      |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      | Refused: local user 't5win' already exists. No changes made.
-
 EXIT=1
