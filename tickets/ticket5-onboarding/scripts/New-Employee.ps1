@@ -3,6 +3,7 @@
 Creates a disabled local Windows user account for onboarding and logs the action.
 .DESCRIPTION
 Refuses to run if the account already exists. Optionally adds the user to a local group.
+Compatible with Windows PowerShell 5.1 and PowerShell 7.x.
 #>
 [CmdletBinding()]
 param(
@@ -32,7 +33,19 @@ if ($null -ne $existing) {
 }
 
 $tempPassword = ConvertTo-SecureString (New-Guid).Guid -AsPlainText -Force
-New-LocalUser -Name $Username -FullName $FullName -Password $tempPassword -AccountNeverExpires -PasswordChangeNotRequired | Out-Null
+$newUserParams = @{
+    Name                = $Username
+    FullName            = $FullName
+    Password            = $tempPassword
+    AccountNeverExpires = $true
+}
+
+$newLocalUserCmd = Get-Command -Name New-LocalUser -ErrorAction SilentlyContinue
+if ($newLocalUserCmd -and $newLocalUserCmd.Parameters.ContainsKey("PasswordChangeNotRequired")) {
+    $newUserParams["PasswordChangeNotRequired"] = $true
+}
+
+New-LocalUser @newUserParams | Out-Null
 Disable-LocalUser -Name $Username
 
 if (-not [string]::IsNullOrWhiteSpace($GroupName)) {
